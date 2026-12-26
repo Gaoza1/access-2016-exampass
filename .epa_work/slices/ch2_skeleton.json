@@ -1,0 +1,125 @@
+{
+  "chapter_id": "ch2",
+  "label": "2 数据库和表",
+  "kcs": [
+    {
+      "id": "kc2.1",
+      "label": "创建、打开与关闭数据库",
+      "type": "procedure",
+      "importance": "key",
+      "deps": [
+        "kc1.7"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第2章.pdf/1-13"
+      ]
+    },
+    {
+      "id": "kc2.2",
+      "label": "表的组成、字段命名与数据类型",
+      "type": "concept",
+      "importance": "must",
+      "deps": [
+        "kc1.5"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第2章.pdf/14-21"
+      ]
+    },
+    {
+      "id": "kc2.3",
+      "label": "建表与主键",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc2.2"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第2章.pdf/22-27"
+      ]
+    },
+    {
+      "id": "kc2.4",
+      "label": "字段属性与索引",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc2.2",
+        "kc2.3"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第2章.pdf/28-40"
+      ]
+    },
+    {
+      "id": "kc2.5",
+      "label": "表间关系与参照完整性",
+      "type": "principle",
+      "importance": "must",
+      "deps": [
+        "kc2.3"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第2章.pdf/41-46"
+      ]
+    },
+    {
+      "id": "kc2.6",
+      "label": "输入数据、查阅列表与导入外部数据",
+      "type": "procedure",
+      "importance": "key",
+      "deps": [
+        "kc2.3",
+        "kc2.4"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第2章.pdf/47-56"
+      ]
+    },
+    {
+      "id": "kc2.7",
+      "label": "维护表结构与调整表格式",
+      "type": "procedure",
+      "importance": "info",
+      "deps": [
+        "kc2.3"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第2章.pdf/57-69"
+      ]
+    },
+    {
+      "id": "kc2.8",
+      "label": "表中记录排序",
+      "type": "procedure",
+      "importance": "freq",
+      "deps": [
+        "kc2.3"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第2章.pdf/70-76"
+      ]
+    },
+    {
+      "id": "kc2.9",
+      "label": "表中记录筛选",
+      "type": "procedure",
+      "importance": "key",
+      "deps": [
+        "kc2.8"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第2章.pdf/77-85"
+      ]
+    }
+  ]
+}

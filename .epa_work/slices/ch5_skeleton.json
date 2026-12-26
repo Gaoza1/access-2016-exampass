@@ -1,0 +1,100 @@
+{
+  "chapter_id": "ch5",
+  "label": "5 报表",
+  "kcs": [
+    {
+      "id": "kc5.1",
+      "label": "报表的功能、类型与组成",
+      "type": "concept",
+      "importance": "must",
+      "deps": [
+        "kc1.7"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第5章.pdf/1-4"
+      ]
+    },
+    {
+      "id": "kc5.2",
+      "label": "报表的四种视图",
+      "type": "concept",
+      "importance": "freq",
+      "deps": [
+        "kc5.1"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第5章.pdf/5-6"
+      ]
+    },
+    {
+      "id": "kc5.3",
+      "label": "用报表、报表设计、空报表快速创建",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc5.1",
+        "kc5.2"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第5章.pdf/7-29"
+      ]
+    },
+    {
+      "id": "kc5.4",
+      "label": "报表向导与标签报表",
+      "type": "procedure",
+      "importance": "key",
+      "deps": [
+        "kc5.3"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第5章.pdf/29-39"
+      ]
+    },
+    {
+      "id": "kc5.5",
+      "label": "添加分页符、页码与日期时间",
+      "type": "procedure",
+      "importance": "freq",
+      "deps": [
+        "kc5.3"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第5章.pdf/40-42"
+      ]
+    },
+    {
+      "id": "kc5.6",
+      "label": "报表排序与分组",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc5.3",
+        "kc5.4"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第5章.pdf/43-50"
+      ]
+    },
+    {
+      "id": "kc5.7",
+      "label": "报表统计与计算控件",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc5.4",
+        "kc5.6"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第5章.pdf/51-54"
+      ]
+    }
+  ]
+}

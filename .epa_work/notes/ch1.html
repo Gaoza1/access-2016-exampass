@@ -1,0 +1,73 @@
+<h2>一、从数据到数据库系统</h2>
+
+<h3>数据、数据库与DBMS <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>手机里散落着照片、聊天记录和通讯录，它们都算数据吗？把这些记录交给谁管理，才会变成随时可查的资料库？</p>
+<div class="tldr"><span class="kp">数据是事物的符号记录；数据库是有组织、可共享的数据集合；DBMS 是建立、使用和维护数据库的系统软件。</span></div>
+<p><strong>Why：</strong>考试常用一句话替换概念。把「存放数据的仓库」「管理仓库的软件」「整套系统」分开，才能判断题干描述的对象。</p>
+<p><strong>What：</strong><span class="kp">数据</span>是描述事物的符号记录，广义上包括数字、文本、图像、音频、视频。<span class="kp">数据库（DB）</span>长期存储在计算机内，有组织、可共享。<span class="kp">数据库管理系统（DBMS）</span>负责统一管理和控制，例如 Access、MySQL、Oracle。</p>
+<p><strong>How：</strong><span class="exp">用「图书馆」类比：书刊是数据，按规则编目上架的书库是数据库，负责采购、编目、借还的系统是 DBMS。数据库系统还包括应用程序、硬件、数据库管理员和普通用户。</span></p>
+<blockquote>易错：Access 本身是 DBMS，一份 .accdb 文件中的各个数据库对象属于数据库应用；不能说 Access 就是数据库里的某张表。</blockquote>
+<div class="checkpoint">「长期存储、有组织、可共享的数据集合」描述的是哪一个概念？<details class="cp-answer"><summary>参考答案</summary>数据库。若题干强调「管理数据库的软件」，才选 DBMS。</details></div>
+
+<h3>数据库系统组成与数据管理三阶段 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>同样是用计算机存成绩，为什么早期程序改一个文件格式就要大改代码，而后来的数据库可以少受影响？</p>
+<div class="tldr"><span class="kp">数据管理经历人工管理、文件系统、数据库系统三阶段；数据库阶段的标志是数据结构化、共享性高、冗余低、独立性强、统一管理。</span></div>
+<p><strong>Why：</strong>发展阶段解释了数据库为什么出现：要解决数据不能长期保存、面向程序、共享困难与独立性差的问题。</p>
+<table><thead><tr><th>阶段</th><th>保存与共享</th><th>主要特点</th></tr></thead><tbody><tr><td>人工管理</td><td>一般不保存、不共享</td><td>无专门管理软件，数据面向程序，独立性差</td></tr><tr><td>文件系统</td><td>可长期保存，共享差</td><td>按文件名访问、按记录存取，仍主要面向程序</td></tr><tr><td>数据库系统</td><td>高共享、低冗余</td><td>结构化、数据独立、统一管理与控制</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">数据库系统由数据库、DBMS、应用程序、硬件、数据库管理员（DBA）和普通用户组成。答题时先写「数据库 + DBMS + 应用 + 硬件 + 人员」六类成分。</span></p>
+<div class="checkpoint">文件系统阶段已经能长期保存数据，为什么仍不属于数据库系统阶段？<details class="cp-answer"><summary>参考答案</summary>文件仍主要面向程序，共享性差、冗余大、独立性不足，缺少统一的数据库管理。</details></div>
+
+<h2>二、数据模型与关系模型</h2>
+
+<h3>数据模型与三要素 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>现实中的一名学生，怎样一步步变成计算机里的一行记录？中间必须经过怎样的抽象？</p>
+<div class="tldr"><span class="kp">数据模型描述现实世界到机器世界的映射，三要素是数据结构、数据操作和数据约束。</span></div>
+<p><strong>Why：</strong>数据库不能直接保存「人」或「选课」这些现实对象，必须用稳定的结构、允许的操作和必须满足的规则来刻画。</p>
+<p><strong>What：</strong>建模经过<span class="kp">现实世界 --&gt; 信息世界 --&gt; 机器世界</span>。<span class="kp">数据结构</span>描述静态特征，是核心；<span class="kp">数据操作</span>描述动态行为，主要有检索与更新（新增、删除、修改）；<span class="kp">数据约束</span>保证数据正确、有效、相容。</p>
+<table><thead><tr><th>模型层次</th><th>关注点</th><th>典型代表</th></tr></thead><tbody><tr><td>概念数据模型</td><td>准确、简洁描述现实事物及联系，用于设计</td><td>E-R 模型</td></tr><tr><td>逻辑数据模型</td><td>数据库系统中的逻辑实现</td><td>层次、网状、关系、面向对象；关系模型最常用</td></tr><tr><td>物理数据模型</td><td>计算机中的表示与存取实现</td><td>由 DBMS 完成</td></tr></tbody></table>
+<blockquote>易错：三要素里「数据结构」是核心；E-R 图属于概念模型，关系表属于逻辑模型，二者层次不同。</blockquote>
+
+<h3>E-R模型与三类联系 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>医院只有一个院长，却有多名医生和许多病人。怎样在一张图里把「一个」「多个」以及「医生看病」画清楚？</p>
+<div class="tldr"><span class="kp">E-R 图用矩形表示实体集、椭圆表示属性、菱形表示联系；联系分 1:1、1:n、n:m。</span></div>
+<p><strong>Why：</strong>概念设计阶段先弄清有哪些事物、各有什么特征、彼此怎样关联，后面才能转换成互不混乱的关系表。</p>
+<p><strong>What：</strong><span class="kp">实体</span>是客观存在且可互相区分的事物，同类型实体组成实体集；<span class="kp">属性</span>刻画实体特征；<span class="kp">联系</span>反映实体集之间的关联。</p>
+<table><thead><tr><th>联系</th><th>含义</th><th>课件例</th></tr></thead><tbody><tr><td>一对一 1:1</td><td>A 中一个实体至多对应 B 中一个，反之亦然</td><td>医院与院长</td></tr><tr><td>一对多 1:n</td><td>A 中一个可对应 B 中多个，B 中一个只对应 A 中一个</td><td>住院医生与住院病人</td></tr><tr><td>多对多 n:m</td><td>A 中一个可对应 B 中多个，B 中一个也可对应 A 中多个</td><td>学生与课程</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">画「学生选课」：学生、课程画矩形；学号、姓名、课程号、课程名画椭圆；选课画菱形，联系两侧写 m、n。若联系自身带属性，如「选课成绩」，属性应挂在菱形联系上。</span></p>
+<blockquote>易错：多对多联系不能只在一张表里各塞一个外键；Access 中常拆成两个一对多联系，并增加一张关联表保存双方关键字及联系属性。</blockquote>
+
+<h3>关系模型术语与二维表 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>一张学生表里，「张三」所在的一整行、「性别」所在的一整列、某个单元格里的「男」，分别叫什么？</p>
+<div class="tldr"><span class="kp">关系是二维表；元组是行，属性是列，域是列的取值范围，分量是单元格，码（键）用于唯一标识。</span></div>
+<p><strong>Why：</strong>后面的主键、外键、参照完整性和 SQL 都建立在这些基本术语上，名称错位会导致整题失分。</p>
+<p><strong>What：</strong><span class="kp">关系</span>是一张二维表；<span class="kp">元组</span>是表中的一行；<span class="kp">属性</span>是表中的一列；<span class="kp">域</span>是属性允许取值的集合，例如性别域为 {男, 女}；<span class="kp">分量</span>是元组中的一个属性值，即一个单元格；<span class="kp">码（键）</span>是能唯一标识元组的属性或属性组。</p>
+<p><strong>How：</strong><span class="exp">关系模式写成「关系名（属性1, 属性2, …）」，如：学生信息表（学号，姓名，性别，学院）。其中学号可作主键；表内一行是某个学生，一列是某种属性，交叉格是分量。</span></p>
+<div class="checkpoint">在「选课（学号，课程号，成绩）」中，为什么单独的学号不能作这张表的主键？<details class="cp-answer"><summary>参考答案</summary>同一学生可选多门课，学号会重复；需用（学号，课程号）组合唯一标识一条选课记录。</details></div>
+
+<h2>三、数据库设计与 Access 的对象体系</h2>
+
+<h3>数据库设计原则与逻辑表设计 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>把学生、课程、成绩全塞进一张大表，为什么会出现大量空白、重复和更新不一致？</p>
+<div class="tldr"><span class="kp">设计遵循三原则：一张关系表只表示一个实体或联系；表间避免重复字段（外键除外）；字段保存原始数据。流程为确定实体与联系 --&gt; 画 E-R 图 --&gt; 转关系表。</span></div>
+<p><strong>Why：</strong>合理拆分可减少冗余、保持一致性并简化维护；保存可由其他字段算出的数据，容易在源数据变化后产生矛盾。</p>
+<p><strong>What：</strong>原则一，一个关系表仅表示一个实体或一个联系，避免大而杂的表；原则二，除反映关系的外键外，尽量避免表间重复字段；原则三，字段应为原始数据，例如有出生日期就不必再存年龄。</p>
+<p><strong>How：</strong><span class="exp">教务案例：先列教师、学生、课程、班级、学院等实体及属性，再确定学院 1:n 班级、班级 1:n 学生、教师 n:m 课程、学生 n:m 课程；然后为实体建表，为多对多联系另建「开课情况表」「选课及成绩表」，并放入双方关键字作外键。</span></p>
+<table><thead><tr><th>表</th><th>主键示例</th><th>外键示例</th></tr></thead><tbody><tr><td>学生信息表</td><td>学号</td><td>班级编号</td></tr><tr><td>开课情况表</td><td>开课序号</td><td>课程编号、教师编号</td></tr><tr><td>选课及成绩表</td><td>选课序号</td><td>开课序号、学号</td></tr></tbody></table>
+<blockquote>易错：拆分多对多联系后新增的「选课及成绩表」本身表示一个联系，因此它也允许有独立主键（如选课序号），并用两个外键连接双方。</blockquote>
+
+<h3>Access六类数据库对象 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>同一个 Access 文件中，存数据、查数据、做界面、打印报表、自动操作和写程序，分别交给哪类对象？</p>
+<div class="tldr"><span class="kp">Access 2016 有表、查询、窗体、报表、宏、模块六类对象；表是基础与核心，存储全部数据。</span></div>
+<p><strong>Why：</strong>选择题常问某类对象的作用或数据来源；分清输入输出边界，就能排除「用报表修改数据」「查询永久保存结果」等干扰。</p>
+<table><thead><tr><th>对象</th><th>核心作用</th><th>关键边界</th></tr></thead><tbody><tr><td>表</td><td>按行列保存数据，是其他对象的数据源</td><td>只能保存同类实体或联系的数据</td></tr><tr><td>查询</td><td>按条件检索、计算、统计或批量操作</td><td>保存的是操作定义，结果动态产生</td></tr><tr><td>窗体</td><td>提供浏览、输入、编辑、交互界面</td><td>可含文本、图片、音视频，并可调用宏或模块</td></tr><tr><td>报表</td><td>格式化显示、分组统计和打印输出</td><td>数据源为表或查询，主要用于查看与输出</td></tr><tr><td>宏</td><td>把一组操作组织起来自动执行</td><td>不需要记忆复杂编程语法</td></tr><tr><td>模块</td><td>用 VBA 编写更复杂的程序</td><td>可与窗体、报表等关联形成完整应用</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">场景映射：登记新生 --&gt; 窗体输入 --&gt; 存入表；查不及格名单 --&gt; 查询；打印成绩单 --&gt; 报表；点按钮自动打开另一窗体 --&gt; 宏或事件过程；复杂校验与循环 --&gt; 模块。</span></p>
+<div class="checkpoint">为什么表被称为其余五类对象的基础？<details class="cp-answer"><summary>参考答案</summary>表保存数据库的全部原始数据；查询、窗体、报表等通常从表中取数，或依赖表及查询工作。</details></div>
+
+<h3>Access主界面与快速访问工具栏 <span class="tag-info">了解</span></h3>
+<p><strong>Hook：</strong>刚打开 Access，顶部一排命令、左侧对象列表、中间工作区各是什么？为什么选中表时才冒出「表格工具」？</p>
+<div class="tldr"><span class="kp">主界面由顶部功能区、左侧导航窗格、中间工作区组成；上下文选项卡只在选中特定对象时出现；快速访问工具栏默认可保存、撤销、恢复。</span></div>
+<p><strong>Why：</strong>认识界面是操作题的基础；上下文选项卡随对象变化，题目常考其出现条件与默认按钮。</p>
+<p><strong>What：</strong><span class="kp">功能区</span>汇集命令；<span class="kp">导航窗格</span>列出数据库对象；<span class="kp">工作区</span>显示当前打开的对象。<span class="kp">上下文选项卡</span>例如选中表后出现的「表格工具｜设计」，仅对特定对象显示。</p>
+<p><strong>How：</strong><span class="exp">若某个常用命令找不到，可把它加入快速访问工具栏；默认三项是「保存」「撤销」「恢复」。</span></p>
+<blockquote>易错：上下文选项卡不是固定的五个标准选项卡之一，也不会在打开数据库时永久全部显示。</blockquote>
+<div class="checkpoint"><strong>本章综合自测</strong><ol><li>Access、一份 .accdb 文件和其中的学生表分别属于哪一层次？</li><li>为什么「学生—课程」多对多联系通常还要增加选课表？</li></ol><details class="cp-answer"><summary>参考答案</summary><ol><li>Access 是 DBMS；.accdb 是 Access 数据库文件，可含六类对象；学生表是其中的表对象，表是存储数据的基础。</li><li>多对多不能在任一方单放一个外键表达，需要中间表保存双方主外键，并可同时保存成绩、选课时间等联系属性，从而拆成两个一对多。</li></ol></details></div>

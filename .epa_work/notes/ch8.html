@@ -1,0 +1,111 @@
+<h2>一、数据库引擎与访问接口</h2>
+
+<h3>数据库引擎与Access应用体系 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>VBA 语句调用一个对象方法，最后为什么能读写硬盘上的数据库文件？中间替程序“翻译并执行”的桥梁是谁？</p>
+<div class="tldr"><span class="kp">数据库引擎以通用接口连接应用程序与物理数据库；Access 2016 主要由 ACE 引擎提供数据管理服务，VBA 常用 JET 和 ACE 引擎。</span></div>
+<p><strong>Why：</strong>若不理解引擎位置，就会把界面、数据库文件和底层数据服务混为一层；DAO、ADO 都是程序向引擎提出请求的途径。</p>
+<p><strong>What：</strong><span class="kp">数据库引擎</span>是应用程序与物理数据库之间的桥梁，通常以一组动态链接库 DLL 形式在运行时链接到 VBA 程序。课件列出的引擎包括 Microsoft 连接性引擎技术 JET 和 Microsoft Access 数据库引擎 ACE。</p>
+<table><thead><tr><th>Access 2016 应用体系</th><th>职责</th></tr></thead><tbody><tr><td>Access 用户界面</td><td>通过查询、窗体、宏、报表等查看、编辑、使用数据</td></tr><tr><td>ACE 引擎</td><td>核心数据库管理：存储、定义、完整性、操作、检索、共享、加密、导入导出和链接等</td></tr><tr><td>数据库文件与数据服务</td><td>保存数据并支撑底层数据访问</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">层次链：用户操作窗体/报表 --&gt; Access UI 发出请求 --&gt; ACE/JET 引擎解释并执行 --&gt; 读写数据库文件。VBA 不直接操纵磁盘字节，而是调用引擎提供的对象、属性和方法。</span></p>
+<blockquote>易错：JET 与 ACE 是数据库引擎名称，ODBC、OLE DB 是访问技术或接口层，DAO、ADO 是编程对象模型，四类概念不能互相替代。</blockquote>
+
+<h3>UDA与数据库访问接口 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>同一段程序想访问本地 Access、SQL Server 甚至 Oracle，难道要为每种数据库重学一套完全不同的对象吗？</p>
+<div class="tldr"><span class="kp">UDA 用统一数据访问层解决异构数据源访问；其关键是访问透明性，OLE DB 偏底层组件，ADO 是面向 OLE DB 的高级编程接口。</span></div>
+<p><strong>Why：</strong>企业数据分散在不同数据库和文件；统一接口把“如何连具体数据源”的差异封装起来，让程序员面对较一致的编程模型。</p>
+<p><strong>What：</strong><span class="kp">通用数据访问 UDA</span>目标是让任意计算机上的任意应用访问任意类型的数据源，通过简洁数据访问层实现透明访问。微软为 Access 数据库提供的接口技术包括 ODBC、DAO、OLE DB、ADO、ADO.NET；Access 2016 编程主要涉及 ODBC、DAO、OLE DB、ADO 四种。</p>
+<table><thead><tr><th>名称</th><th>全称或定位</th><th>理解重点</th></tr></thead><tbody><tr><td>ODBC</td><td>Open Database Connectivity，开放数据库连接</td><td>访问遵循 ODBC 的数据库，如 Oracle、SQL Server 等</td></tr><tr><td>DAO</td><td>Data Access Objects，数据访问对象</td><td>面向 Access/JET 等关系数据库的一组对象</td></tr><tr><td>OLE DB</td><td>Object Linking and Embedding, Database</td><td>UDA 的底层数据访问组件结构</td></tr><tr><td>ADO</td><td>ActiveX Data Objects</td><td>面向 OLE DB 的高级编程接口，对象较少、可跨数据源</td></tr><tr><td>ADO.NET</td><td>.NET 数据访问组件</td><td>课件列在五种接口中，Access 2016 这一章重点仍是前四种</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">VBA 可访问三类数据库：本地数据库如 Access；外部数据库；ODBC 数据库如 Oracle、Sybase、SQL Server。记忆链：底层接口 OLE DB/ODBC --&gt; 编程对象 DAO/ADO --&gt; VBA 代码调用。</span></p>
+<blockquote>易错：UDA 不是某一个对象；UDA 是总体技术目标。其两项关键支撑是 OLE DB（底层组件）与 ADO（高级对象接口），不要把 ADO 与 OLE DB 当成同一层。</blockquote>
+
+<h2>二、DAO 与 ADO 对象模型</h2>
+
+<h3>DAO引用、对象模型与访问步骤 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>DAO 程序为什么要先设置库引用？七类对象中，哪个处于最顶层且不被其他对象包含，谁又表示一条条记录组成的集合？</p>
+<div class="tldr"><span class="kp">DAO 通过 DBEngine、Workspace、Database、Recordset、Field、QueryDef、Error 七类对象访问关系数据库；使用前需设置 DAO 库引用，过程遵循定义对象、打开、遍历/操作、关闭释放。</span></div>
+<p><strong>Why：</strong>VBA 编译器需要知道 DAO 类型和对象库；Recordset 把表、查询或 SQL 的结果包装成可逐行移动的集合，才能用代码批量处理记录。</p>
+<p><strong>What：</strong>设置引用：VBE 中选「工具 --&gt; 引用」，勾选 Microsoft Office 14.0 Access Database Engine Object Library（版本号可能随安装环境显示不同），确定。DAO 模型是管理关系数据库的对象类集合，能创建数据库、定义表/字段/索引、建关系、定位查询等。</p>
+<table><thead><tr><th>DAO 对象</th><th>表示什么</th></tr></thead><tbody><tr><td>DBEngine</td><td>最顶层，表示 Microsoft Jet 数据库引擎，唯一不被其他对象包含，控制其余 DAO 对象</td></tr><tr><td>Workspace</td><td>工作区</td></tr><tr><td>Database</td><td>一个已打开的数据库连接</td></tr><tr><td>Recordset</td><td>来自表、查询或 SQL 执行结果的记录集</td></tr><tr><td>Field</td><td>记录集或表中的字段</td></tr><tr><td>QueryDef</td><td>数据库查询定义</td></tr><tr><td>Error</td><td>数据提供程序出错时的扩展信息</td></tr></tbody></table>
+<pre><code>Dim ws As DAO.Workspace
+Dim db As DAO.Database
+Dim rs As DAO.Recordset
+Dim fd As DAO.Field
+
+Set ws = DBEngine.Workspace(0)          ' 默认工作区
+Set db = ws.OpenDatabase("D:\教务\教务管理.accdb")
+Set rs = db.OpenRecordset("选课及成绩表")
+Do While Not rs.EOF
+    ' 读取或修改 rs 当前记录中的字段
+    rs.MoveNext
+Loop
+rs.Close
+db.Close
+Set rs = Nothing
+Set db = Nothing</code></pre>
+<p><strong>How：</strong><span class="exp">对象变量要用 <code>Dim … As DAO.对象类型</code> 声明，引用对象用 <code>Set</code>。依次取得工作区、打开数据库、打开记录集；用 EOF 判断是否越过最后一条，处理当前记录后必须 MoveNext；最后 Close 并赋 Nothing。</span></p>
+<blockquote>易错：DAO 类型前缀 <code>DAO.</code> 不能省；<code>OpenRecordset</code> 返回的是记录集对象，需 Set 赋值。EOF 表示当前已到末尾之外，循环中漏写 <code>rs.MoveNext</code> 会一直停在首条记录。</blockquote>
+
+<h3>ADO引用、对象模型与访问步骤 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>只想建立连接、发一条命令、拿到结果集，ADO 为什么比 DAO 的分级模型更扁平？同名 Recordset 为什么还要写 ADODB 前缀？</p>
+<div class="tldr"><span class="kp">ADO 有 Connection、Command、Recordset、Field、Error 五类对象；大多数对象可直接创建，按“定义对象、连接、命令、记录集、操作、释放”流程访问数据库。</span></div>
+<p><strong>Why：</strong>ADO 位于 OLE DB 之上，可用较少对象访问多种数据源；扁平模型减少逐层导航，但 Access 同时引用 DAO/ADO 时同名对象会产生歧义。</p>
+<p><strong>What：</strong>使用前在 VBE「工具 --&gt; 引用」设置相应 ADO 库；课件列出版本包括 2.0、2.1、2.5、2.6、2.7、2.8、6.1 等，Access 2016 也可能自动增加相关引用。</p>
+<table><thead><tr><th>ADO 对象</th><th>作用</th></tr></thead><tbody><tr><td>Connection</td><td>建立到数据库的连接，是程序访问数据源的通道</td></tr><tr><td>Command</td><td>表示可向数据源发出的命令</td></tr><tr><td>Recordset</td><td>保存命令或查询返回的记录集合</td></tr><tr><td>Field</td><td>记录集中的列/字段</td></tr><tr><td>Error</td><td>数据提供程序错误的扩展信息</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">一般步骤：①定义并创建对象变量；②设置 Provider 和连接字符串，打开 Connection；③必要时用 Command 设命令类型、命令文本并执行；④得到 Recordset；⑤对记录检索、新增、修改、删除；⑥ Close 并 Set Nothing。与 DAO 同名对象需写全 <code>ADODB.Recordset</code>、<code>ADODB.Field</code>。</span></p>
+<pre><code>Dim cn As New ADODB.Connection
+Dim rs As New ADODB.Recordset
+cn.Provider = "Microsoft.ACE.OLEDB.12.0"
+cn.Open "Data Source=D:\教务\教务管理.accdb"
+rs.Open "SELECT * FROM 教师信息表", cn
+Do While Not rs.EOF
+    ' 处理当前记录
+    rs.MoveNext
+Loop
+rs.Close: cn.Close
+Set rs = Nothing: Set cn = Nothing</code></pre>
+<p><strong>How：</strong><span class="exp">ADO 常用两种联合方式：Recordset + Connection，由连接直接打开查询；Recordset + Command，先设置 <code>ActiveConnection</code>、<code>CommandType</code>、<code>CommandText</code>，再由记录集打开命令。前一种适合简单查询，后一种把命令参数和类型集中封装。</span></p>
+<blockquote>易错：Provider 指定数据提供者，Connection 负责实际连接，Command 负责命令，Recordset 承载结果，四者职责不要混淆；释放对象变量要用 Set … = Nothing，而不是普通数值赋值。</blockquote>
+
+<h2>三、用 DAO、ADO 与 SQL 完成实际任务</h2>
+
+<h3>通用数据库访问实例与练习 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>把「选课及成绩表」所有成绩减10分，或者按组合框所选职称刷新窗体记录源，分别需要“循环改记录”与“执行带条件的 SQL”哪一种？</p>
+<div class="tldr"><span class="kp">数据库编程先辨任务：逐条记录批量改值用 Recordset 遍历 Edit/Update；整体结构改变用 SQL；窗体按选值刷新用事件过程改变 RecordSource。</span></div>
+<p><strong>Why：</strong>同样是改数据，逐记录对象操作适合每行不同逻辑；SQL 适合集合式操作。把任务映到正确接口，代码才短且可靠。</p>
+<table><thead><tr><th>课件任务</th><th>实现思路</th><th>关键方法</th></tr></thead><tbody><tr><td>把选课及成绩表中成绩都减10分</td><td>打开该表记录集，循环每条记录，修改成绩字段并更新</td><td>DAO/ADO Recordset、EOF、MoveNext、Edit、Update</td></tr><tr><td>设置或取消教师信息表主键</td><td>用数据定义 SQL 添加/删除约束</td><td><code>ALTER TABLE … ADD/DROP CONSTRAINT</code></td></tr><tr><td>在教师窗体按职称查询</td><td>读取组合框选定值，拼出条件 SQL，把窗体记录源设为查询</td><td>AfterUpdate、<code>Me!CboPost</code>、<code>Me.RecordSource</code></td></tr><tr><td>修改当前学生时提示、删除当前记录、关闭窗体</td><td>分别把代码放入 Current 事件、删除按钮 Click、退出按钮 Click</td><td>MsgBox、Recordset.Delete、DoCmd.Close</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">思路模板：先确认操作对象（表、当前窗体还是记录集） --&gt; 选 DAO 或 ADO --&gt; 准备连接/记录集 --&gt; 循环或调用方法 --&gt; 检查当前记录 --&gt; 关闭释放。不要在没有条件时批量改动正本数据库，练习前先复制副本。</span></p>
+<blockquote>易错：批量减10分是修改字段值，不改变字段结构；为主键约束改名或删除针对的是约束，不是简单 UPDATE 主键列。窗体显示当前记录时，Current 事件比按钮 Click 更贴合“切换记录即提示”。</blockquote>
+
+<h3>记录集遍历、移动与资源释放 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>Recordset 的指针已经停在最后一条，再执行一次 MoveNext 会去哪儿？为什么 WHILE 条件要写 <code>Not rs.EOF</code>？</p>
+<div class="tldr"><span class="kp">Recordset 提供 MoveFirst、MoveLast、MovePrevious、MoveNext 四种移动方法；EOF 表示越过末记录；新增、删除、更新主要用 AddNew、Delete、Update；Close 与 Set Nothing 回收资源。</span></div>
+<p><strong>Why：</strong>记录集是游标式访问，同一时刻处理的是指针当前位置；不理解 EOF 与 MoveNext，循环会漏掉首条或重复处理首条，甚至永不结束。</p>
+<table><thead><tr><th>方法/属性</th><th>行为</th></tr></thead><tbody><tr><td>MoveFirst</td><td>移到第一条记录</td></tr><tr><td>MoveLast</td><td>移到最后一条记录</td></tr><tr><td>MovePrevious</td><td>移到上一条</td></tr><tr><td>MoveNext</td><td>移到下一条</td></tr><tr><td>AddNew</td><td>为记录集添加新记录，填字段后 Update</td></tr><tr><td>Edit + Update</td><td>修改当前记录字段并保存更改</td></tr><tr><td>Delete</td><td>删除当前记录</td></tr><tr><td>Close / Set … = Nothing</td><td>关闭对象并断开变量引用，释放内存资源</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">DAO 改值骨架：<code>Do While Not rs.EOF</code> --&gt; <code>rs.Edit</code> --&gt; <code>rs!成绩 = rs!成绩 - 10</code> --&gt; <code>rs.Update</code> --&gt; <code>rs.MoveNext</code> --&gt; <code>Loop</code>。只读遍历可省 Edit/Update。结束后关闭 rs、db/cn 并 Set Nothing。</span></p>
+<blockquote>易错：新建记录用 AddNew，修改已有记录常用 Edit，二者最终需 Update 提交；MovePrevious/MoveNext 不能越过边界而不判断 BOF/EOF；ADO 课件示例的关闭部分应检查对象名，连接对象关闭并释放，不能留下半开资源。</blockquote>
+
+<h3>用SQL与ADO完善数据库和窗体 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>数据库结构已建好，怎样用代码取消或重设主键？用户在组合框选一个新职称后，怎样让窗体马上只显示该职称的医生？</p>
+<div class="tldr"><span class="kp">ALTER TABLE 可增删改字段，并 ADD/DROP CONSTRAINT 管理主键；ADO/DAO 可执行这些 SQL。窗体 AfterUpdate 中读取 <code>Me!控件值</code>，构造条件并把 SQL 赋给 RecordSource；Current、Click 事件分别处理记录提示、删除和退出。</span></div>
+<p><strong>Why：</strong>SQL 负责声明式修改结构和集合筛选，VBA 负责在恰当时机取用户输入、拼命令并刷新界面，二者结合形成动态数据库应用。</p>
+<p><strong>What：</strong>课件给出的结构 SQL 骨架：</p>
+<pre><code>-- 添加字段
+ALTER TABLE 表名 ADD 列名 数据类型;
+-- 删除字段
+ALTER TABLE 表名 DROP 列名;
+-- 修改字段数据类型
+ALTER TABLE 表名 ALTER COLUMN 列名 新数据类型;
+-- 添加主键约束（pk_表名 是约束名）
+ALTER TABLE 表名 ADD CONSTRAINT pk_表名 PRIMARY KEY (列名);
+-- 删除约束/主键
+ALTER TABLE 表名 DROP CONSTRAINT pk_表名;</code></pre>
+<p><strong>How：</strong><span class="exp">例1，取消主键：执行删除已知主键约束名的 ALTER TABLE；重设时用 ADD CONSTRAINT … PRIMARY KEY（列名）。例2，按门诊医生职称刷新：组合框改值触发 <code>AfterUpdate</code>；事件过程用 <code>Me!CboPost</code> 取得所选职称，职称是文本型，因此拼 SQL 时两侧加单引号，再把完整 SELECT 语句赋给 <code>Me.RecordSource</code>，窗体重新绑定结果。</span></p>
+<pre><code>Private Sub CboPost_AfterUpdate()
+    Dim sql As String
+    sql = "SELECT * FROM 门诊医生信息表 WHERE 职称='" &amp; Me!CboPost &amp; "'"
+    Me.RecordSource = sql
+End Sub</code></pre>
+<p><strong>How：</strong><span class="exp">例3，记录变化提示：在窗体 <code>Current</code> 事件中用 <code>Me!医生姓名</code> 或 <code>Me.Recordset.Fields("医生姓名")</code> 取当前值，传给 MsgBox。删除按钮 Click：<code>Me.Recordset.Delete</code>（必要时先确认当前记录有效）。退出按钮 Click：<code>DoCmd.Close</code>。记录集上的 AddNew、Delete、Update 分别对应新增、删除、保存修改。</span></p>
+<table><thead><tr><th>需求</th><th>事件/对象</th><th>核心语句</th></tr></thead><tbody><tr><td>修改当前记录时提示医生姓名</td><td>窗体 Current 事件</td><td><code>MsgBox "当前选择的医生是" &amp; Me!医生姓名 &amp; "！"</code></td></tr><tr><td>删除当前记录</td><td>删除记录按钮 Click</td><td><code>Me.Recordset.Delete</code></td></tr><tr><td>关闭窗体</td><td>退出按钮 Click</td><td><code>DoCmd.Close</code></td></tr><tr><td>按选定职称筛选</td><td>组合框 AfterUpdate</td><td>构造 SELECT，赋给 <code>Me.RecordSource</code></td></tr></tbody></table>
+<blockquote>易错：文本型职称拼进 SQL 必须加文本定界符，数值型不应套同一写法；读取控件值用 <code>Me!控件名</code>，读取当前记录字段可用记录集 Fields。ALTER TABLE 改结构、UPDATE 改记录、窗体的 RecordSource 只改变显示来源，三类操作不要混用。课件把约束占位写法写得较简略，实际主键语法应使用 <code>CONSTRAINT 约束名 PRIMARY KEY</code>。</blockquote>
+<div class="checkpoint"><strong>本章综合自测</strong><ol><li>DAO 与 ADO 分别有几个主要对象，各举两个核心对象及其职责。</li><li>窗体的 RecordSource 被改为一条 SELECT 后，源表记录是否被重写？</li></ol><details class="cp-answer"><summary>参考答案</summary><ol><li>DAO 有 DBEngine、Workspace、Database、Recordset、Field、QueryDef、Error 七个对象，例如 DBEngine 是顶层引擎对象，Recordset 表示记录集；ADO 有 Connection、Command、Recordset、Field、Error 五个对象，例如 Connection 建连接，Command 发命令，Recordset 存结果。</li><li>没有。RecordSource 只决定窗体绑定并显示的记录来源；要改原数据须通过 Recordset 的 Edit/Update、SQL UPDATE 等写回。</li></ol></details></div>

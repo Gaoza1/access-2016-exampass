@@ -1,0 +1,105 @@
+<h2>一、查询是什么，怎样写条件</h2>
+
+<h3>查询的本质、功能与类型 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>保存了一个查询后关闭 Access，再打开文件，查询结果为什么不能像表一样直接保存下来？</p>
+<div class="tldr"><span class="kp">查询保存的是操作定义；运行时才从数据源抽取数据形成动态集，关闭结果即消失。</span></div>
+<p><strong>Why：</strong>理解「保存操作、结果动态生成」就能解释查询与表的区别，也能判断修改源表后查询结果为何随之变化。</p>
+<p><strong>What：</strong><span class="kp">查询</span>是按条件从一个或多个数据源检索、计算、统计或执行增删改操作的请求。它能选择字段、筛选记录、编辑记录、进行计算、建立新表，还可作为其他查询、窗体、报表的数据源。</p>
+<table><thead><tr><th>类型</th><th>作用</th></tr></thead><tbody><tr><td>选择查询</td><td>从一张或多张表取数，分组、总计、计数、平均等，结果动态集；最常用</td></tr><tr><td>交叉表查询</td><td>一组字段作行标题、一组作列标题，在交叉处显示统计值</td></tr><tr><td>操作查询</td><td>对符合条件的记录批量生成表、更新、追加或删除</td></tr><tr><td>SQL 查询</td><td>用 SQL 语句创建，含基本、多表、联合、数据定义、数据操纵等</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">判断例：「把年龄大于60的男教师记录存成新表」属于生成表操作查询；「只显示党员学生」属于选择查询；「按班级为行、性别为列统计人数」属于交叉表查询。</span></p>
+<blockquote>易错：查询本身不是数据集合，不能把某一次运行看到的记录当成永久保存的结果；操作查询一旦运行会修改源数据，必须先备份。</blockquote>
+
+<h3>查询视图与向导 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>为什么在图形化设计网格里拖几个字段，SQL 视图就自动出现一条 SELECT 语句？</p>
+<div class="tldr"><span class="kp">查询有数据表视图、设计视图、SQL 视图；设计视图上半部是字段列表、下半部是设计网格，Access 会把图形设计翻译成 SQL。</span></div>
+<p><strong>Why：</strong>三种视图分别用于看结果、设计查询、查看或编辑语句；向导适合快速起步，但有明确能力边界。</p>
+<p><strong>What：</strong><span class="kp">数据表视图</span>显示运行结果；<span class="kp">设计视图</span>的数据源可以是表或查询；<span class="kp">SQL 视图</span>可查看、编写、修改 SQL。</p>
+<table><thead><tr><th>向导</th><th>用途</th><th>限制或数据源</th></tr></thead><tbody><tr><td>简单查询向导</td><td>从单表或多表选择字段，可做总计、计数、平均、最值</td><td>不能通过设置查询条件限制检索记录</td></tr><tr><td>交叉表查询向导</td><td>统计如各班男女人数</td><td>数据源只能是一张表或一个查询；多表字段需先建查询</td></tr><tr><td>查找重复项查询</td><td>找某字段值重复的记录，如同名</td><td>按重复字段检索</td></tr><tr><td>查找不匹配项查询</td><td>找无对应关系的记录，如没选课的学生</td><td>比较两个数据源的关联字段</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">快速创建：在「创建 --&gt; 查询向导」选择向导并指定数据源、字段、计算或标题；要写条件或进行灵活修改时，转到设计视图。</span></p>
+
+<h2>二、查询条件、选择查询与统计</h2>
+
+<h3>查询条件：常量、运算符与函数 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>「出生在1980年代」「姓李」「成绩不低于60」「姓名未知」，在 Access 条件表达式里分别怎样写？</p>
+<div class="tldr"><span class="kp">条件表达式由常量、字段、函数和运算符组成；字符串连接、日期区间、逻辑组合和统计函数是查询表达式的高频工具。</span></div>
+<p><strong>Why：</strong>条件写不准，查询就取错记录；函数又可把统计和计算嵌入条件或计算字段。</p>
+<p><strong>What：</strong><span class="kp">Null</span>表示没有值，<code>Is Null</code> 判断空值，<code>Is Not Null</code> 判断非空；空字符串是两个引号之间无内容，二者不同。Access 把 <code>True</code> 数值化为 -1，<code>False</code> 为 0。</p>
+<table><thead><tr><th>类别</th><th>运算符或函数</th><th>要点</th></tr></thead><tbody><tr><td>算术</td><td><code>+ - * / \ Mod ^</code></td><td><code>\</code> 整除，<code>Mod</code> 求余，<code>^</code> 乘方</td></tr><tr><td>比较</td><td><code>&gt; &lt; &gt;= &lt;= = &lt;&gt;</code></td><td><code>&lt;&gt;</code> 表示不等于</td></tr><tr><td>范围/列表/模式</td><td><code>Between … And …</code>、<code>In(…)</code>、<code>Like</code></td><td>Between 含两端；In 内各值是 Or；Like 匹配文本模式</td></tr><tr><td>逻辑</td><td><code>Not</code>、<code>And</code>、<code>Or</code></td><td>And 要同时成立；Or 有一个成立；Not 取反</td></tr><tr><td>连接</td><td><code>&amp;</code>、<code>+</code></td><td>字符连接常用 <code>&amp;</code>；<code>&amp;</code> 会把非字符自动转字符，变量后要留空格</td></tr><tr><td>字符函数</td><td><code>Left</code>、<code>Right</code>、<code>Mid</code>、<code>Len</code>、<code>Instr</code></td><td>取左/右/中间子串、长度、查找子串起始位置</td></tr><tr><td>日期函数</td><td><code>Date()</code>、<code>Now()</code>、<code>Time()</code>、<code>Year</code>、<code>Month</code>、<code>Day</code>、<code>Weekday</code>、<code>Hour</code></td><td>取当前日期时间或拆出年、月、日、星期、小时</td></tr><tr><td>统计函数</td><td><code>Sum</code>、<code>Avg</code>、<code>Count</code>、<code>Max</code>、<code>Min</code></td><td>总和、平均、计数、最大、最小</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">例：1980 年代可用 <code>Year([出生日期]) Between 1980 And 1989</code>，或 <code>Between #1980-01-01# And #1989-12-31#</code>；姓李可写 <code>Like "李*"</code>；姓名长度：<code>Len([姓名])=2</code>；取姓：<code>Left([姓名],1)</code>。</span></p>
+<blockquote>易错：Between 是闭区间；In 列表相当于多个 Or；不能用 <code>=Null</code> 判断空值；空字符串与 Null 不能混为一谈。</blockquote>
+
+<h3>选择查询设计网格与参数查询 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>同一行写「党员」和「男」，下一行又写「女」，为什么得到的不是同时满足四种条件的记录？</p>
+<div class="tldr"><span class="kp">设计网格每一列定义一个结果字段；同一行条件之间是 And，不同行之间是 Or；参数查询在运行时提示输入，提供可变的单个条件值。</span></div>
+<p><strong>Why：</strong>网格把字段、来源、排序、是否显示和条件放在同一列中，既可精确筛选，也能把不同字段的并列条件和备选条件组合起来。</p>
+<p><strong>What：</strong>设计网格包含字段、表、排序、显示、条件、或等行。条件中通常可省略字段名；涉及不同字段时分别写在各自列；同一行是「与」，不同行是「或」。</p>
+<p><strong>How：</strong><span class="exp">无条件下查询：选择数据源，把学号、姓名、课程名称、成绩拖入网格，保存运行。查找 1980 年代出生男教师：在性别列写「男」，在出生日期列写 <code>Between #1980-01-01# And #1989-12-31#</code>。参数查询：在条件下写入提示形式 <code>[请输入姓名]</code>，运行时 Access 弹框接收输入。</span></p>
+<blockquote>易错：同一行不同列是 And；想表达「1990 年后的女教师 Or 1970 年后的男教师」，两组条件应放在不同行。参数查询仍属于交互式选择查询，不负责增删改。</blockquote>
+
+<h3>查询统计与计算字段 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>「各班学生人数」需要对记录分组后计数；「每人的年龄」则表里根本没有年龄列，这两种计算应分别怎样做？</p>
+<div class="tldr"><span class="kp">预定义计算用「总计」行对记录或分组做 Sum、Avg、Count、Max、Min 等；自定义计算在「字段」行直接写表达式，生成计算字段。</span></div>
+<p><strong>Why：</strong>汇总计算回答「这一组整体怎样」，计算字段回答「每条记录由已有字段能算出什么」，二者目的不同。</p>
+<p><strong>What：</strong><span class="kp">预定义计算</span>：在查询工具「设计」选项卡单击「汇总」，设计网格出现「总计」行，可选择总计、平均值、计数、最大值、最小值、标准偏差、方差、分组等。<span class="kp">计算字段</span>：根据一个或多个字段写表达式，不必在源表另存二次数据。</p>
+<p><strong>How：</strong><span class="exp">各班人数：按班级编号分组，对学号选 Count，按人数降序。年龄字段：在空白字段格写 <code>年龄: Year(Date())-Year([出生日期])</code>。若要按平均成绩取前几名，可先用汇总求平均，再设置返回上限与排序。</span></p>
+<blockquote>易错：「总计」行不是普通筛选条件；分组字段的总计项通常保留「分组」，被计算字段才选 Sum、Avg、Count 等。计算字段是查询输出，不一定在表里新增永久列。</blockquote>
+
+<h3>交叉表查询 <span class="tag-freq">高频</span></h3>
+<p><strong>Hook：</strong>要一眼看出每个班男生多少人、女生多少人，普通纵向列表不够直观，怎样把性别横过来成为列？</p>
+<div class="tldr"><span class="kp">交叉表查询需要行标题、列标题和交叉处值字段；值字段必须指定一种汇总，设计视图只能设一个列标题字段和一个值字段，行标题可多个。</span></div>
+<p><strong>Why：</strong>它把分类维度放在行与列两侧，交叉格直接给出统计结果，比手工分两列更像二维汇总表。</p>
+<p><strong>What：</strong><span class="kp">行标题</span>放在最左端，把某些字段的不同值排成行；<span class="kp">列标题</span>放在顶端，把某字段的不同值排成列；<span class="kp">值字段</span>放在行列交叉处，指定总计类型。</p>
+<p><strong>How：</strong><span class="exp">统计各班男女：行标题选班级编号，列标题选性别，值字段选学号并将总计设为计数。若要同时按学院和班级分级，可添加多个行标题；向导只接受单表或单查询，多表字段先建一个含所需字段的查询。</span></p>
+<blockquote>易错：列标题只能有一个，行标题可多个；不能把性别和班级都放到列标题里。交叉表的数值来自对原始记录的分组聚合。</blockquote>
+
+<h2>三、操作查询与 SQL</h2>
+
+<h3>操作查询与备份意识 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>一条更新查询把全体学生成绩加 5 分，如果漏写条件，后果与普通查询只显示结果有什么不同？</p>
+<div class="tldr"><span class="kp">操作查询包括生成表、追加、更新、删除四类；它们会真实批量改变数据库，运行前必须先备份目标表。</span></div>
+<p><strong>Why：</strong>选择查询只查看动态集，操作查询会把结果永久写入、修改或删除数据，错误条件可能造成不可逆损失。</p>
+<table><thead><tr><th>操作查询</th><th>做什么</th><th>课件关键点</th></tr></thead><tbody><tr><td>生成表查询</td><td>把一张或多张表查询结果写成新表</td><td>新表继承源字段数据类型，不继承字段属性及主键</td></tr><tr><td>追加查询</td><td>把查询结果加到已有表末尾</td><td>目标表可有数据或为空，追加记录受条件限制</td></tr><tr><td>更新查询</td><td>批量修改一个或多个字段</td><td>先确认找出的记录正是要更新的记录</td></tr><tr><td>删除查询</td><td>从一张或多张表删除指定记录</td><td>跨多表删除需已建关系并选实施参照完整性与级联删除</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">例：先备份教师信息表副本；生成表查询把退休男教师写入退休教师信息表；追加查询再把退休女教师加入；更新查询给不及格成绩加 5 分；删除查询清除副本中满足退休条件的记录。保存的是操作，运行后才生效。</span></p>
+<blockquote>易错：生成的新表不会连字段属性、格式、输入掩码和主键一起复制；更新查询省略条件会影响全部记录，删除查询省略条件会删除整表记录，备份步骤不能省。</blockquote>
+
+<h3>SELECT基础、条件与统计查询 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>想从学生表只取前 5 条、只留下不重复的学院、或统计记录总数，SQL 的 SELECT 后面应怎样表达？</p>
+<div class="tldr"><span class="kp">SQL 查询核心是 SELECT … FROM … WHERE …；SELECT 选目标列，FROM 定数据源，WHERE 定记录条件，聚合函数完成计数、求和、平均、最值。</span></div>
+<p><strong>Why：</strong>Access 每个查询都对应一条 SQL；看懂 SELECT 才能从图形网格迁移到笔试、代码和后端数据库。</p>
+<p><strong>What：</strong><span class="kp">SELECT</span> 后可选 <code>ALL</code>、<code>DISTINCT</code>、<code>TOP n</code> 及目标列；<span class="kp">FROM</span> 后列一张或多张表；<span class="kp">WHERE</span> 后写条件表达式。常用聚合：<code>Avg</code> 平均、<code>Sum</code> 求和、<code>Count</code> 计数、<code>Max</code>、<code>Min</code>；<code>Count(*)</code> 统计记录个数。</p>
+<pre><code>SELECT * FROM 学生信息表;
+SELECT TOP 5 姓名, Year(Date())-Year([出生日期]) AS 年龄 FROM 教师信息表;
+SELECT Count(*) AS 学生总人数 FROM 学生信息表;
+SELECT 姓名 FROM 学生信息表 WHERE 姓名 Like "李*";</code></pre>
+<p><strong>How：</strong><span class="exp">按需求拆句：要哪些列写 SELECT；来自哪些表写 FROM；逐条过滤写 WHERE；年龄可写计算表达式作列；统计总人数用 Count(*)。</span></p>
+<blockquote>易错：<code>COUNT(*)</code> 统计行数，<code>COUNT(字段)</code> 统计该字段的非空值数；条件列筛选在 WHERE，分组后的组筛选在 HAVING。Access 文本常量可用双引号，SQL 标准常用单引号。</blockquote>
+
+<h3>排序、分组、多表、联合与传递查询 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>为什么「班级人数不少于35」不能把 <code>Count(*)</code> 条件直接放进 WHERE，而要交给 HAVING？</p>
+<div class="tldr"><span class="kp">ORDER BY 排序；GROUP BY 分组，HAVING 筛选组；多表查询靠关联字段连接；UNION 纵向合并结果；传递查询把语句交给 ODBC 后端执行。</span></div>
+<p><strong>Why：</strong>WHERE 在分组前逐行筛选，聚合值只有在分组后才知道；子句执行对象不同，位置就不能互换。</p>
+<p><strong>What：</strong><span class="kp">ORDER BY</span> 可按多列排序，<code>ASC</code> 升序且为默认，<code>DESC</code> 降序；升序时空值在最前，降序时在最后。<span class="kp">GROUP BY</span> 把指定列值相同的记录归组；<span class="kp">HAVING</span> 接在分组后筛选组，必须与分组统计配合。</p>
+<pre><code>-- 分别统计男、女学生人数
+SELECT 性别, Count(*) AS 人数 FROM 学生信息表 GROUP BY 性别;
+
+-- 班级人数不少于35
+SELECT 班级编号, Count(*) AS 人数 FROM 学生信息表
+GROUP BY 班级编号 HAVING Count(*) &gt;= 35;</code></pre>
+<p><strong>How：</strong><span class="exp">多表查询：把学生、选课及成绩、课程按学号、课程号等关联字段连接后选列；联合查询用 <code>UNION [ALL]</code> 纵向拼接两个 SELECT，省略 ALL 自动去重。合并规则：不能合并子查询结果；各 SELECT 列数相同；对应列数据类型相同；仅最后一个 SELECT 可 ORDER BY，且排序项须用数字序号说明。传递查询把命令送到 SQL Server 等 ODBC 后端处理。</span></p>
+<blockquote>易错：AVG、COUNT、HAVING、分组后的 ORDER BY 等涉及汇总时，必须先想清楚「行」还是「组」；UNION 是纵向加记录，多表连接是横向补列，两者方向不同。</blockquote>
+
+<h3>SQL数据定义与数据操纵 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>不用界面，仅靠语句怎样建表、加一列、插入一位新生、把课程学分改掉、删除某条记录？</p>
+<div class="tldr"><span class="kp">数据定义用 CREATE、ALTER、DROP 操作表结构；数据操纵用 INSERT、UPDATE、DELETE 操作表内容。</span></div>
+<p><strong>Why：</strong>界面背后同样落地为 SQL；区分改结构和改内容，可避免把 ALTER 与 UPDATE、DROP TABLE 与 DELETE 混答。</p>
+<table><thead><tr><th>目的</th><th>语句骨架</th><th>提醒</th></tr></thead><tbody><tr><td>建表</td><td><code>CREATE TABLE 表名 (字段名 类型, …)</code></td><td>可带字段/表级完整性约束</td></tr><tr><td>改表结构</td><td><code>ALTER TABLE 表名 ADD 字段 类型</code>；<code>DROP 字段</code>；<code>ALTER …</code></td><td>添加、删除或修改字段定义</td></tr><tr><td>删除表</td><td><code>DROP TABLE 表名</code></td><td>删掉表对象及结构</td></tr><tr><td>插入记录</td><td><code>INSERT INTO 表名 (字段…) VALUES (值…)</code></td><td>省略字段列表时，值的数据类型与顺序须与表结构一致</td></tr><tr><td>更新记录</td><td><code>UPDATE 表名 SET 字段=表达式 … WHERE 条件</code></td><td>无 WHERE 会更新全部记录</td></tr><tr><td>删除记录</td><td><code>DELETE FROM 表名 WHERE 条件</code></td><td>无 WHERE 会删除表中全部记录，表结构仍在</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">示例：给「学生信息表1」加出生日期：<code>ALTER TABLE 学生信息表1 ADD 出生日期 DATETIME</code>；把课程编号 C001 的学分改 3：<code>UPDATE 课程信息表 SET 学分=3 WHERE 课程编号="C001"</code>；删除课程名含 Access 的记录：<code>DELETE FROM 课程信息表 WHERE 课程名称 Like "*Access*"</code>。</span></p>
+<blockquote>易错：<code>DROP TABLE</code> 删除整张表；<code>DELETE FROM</code> 只删记录。UPDATE 和 DELETE 忘写 WHERE 都可能作用全表，执行前同样要先确认范围并备份。</blockquote>
+
+<h3>编辑与使用查询 <span class="tag-info">了解</span></h3>
+<p><strong>Hook：</strong>需求从「按姓名查」变成「按班级和姓名查」，原查询要重做吗？</p>
+<div class="tldr"><span class="kp">任何 Access 查询都对应一条 SQL；可重新运行，也可在设计视图修改数据源、字段、条件等。</span></div>
+<p><strong>Why：</strong>需求会变化，编辑已有查询比从头创建更高效，还能保留名称及被其他对象引用。</p>
+<p><strong>What：</strong>可运行已建查询；编辑数据源时可添加或删除表/查询；编辑字段时可添加、删除、移动字段；还可修改条件、排序和显示设置。</p>
+<p><strong>How：</strong><span class="exp">先在设计视图检查字段来源和条件，再运行验证结果；若结果不符预期，回到设计网格调整，或到 SQL 视图核对自动生成的语句。</span></p>
+<div class="checkpoint"><strong>本章综合自测</strong><ol><li>为什么参数查询仍属于选择查询？</li><li>运行更新或删除查询前，为什么必须备份并先核对条件？</li></ol><details class="cp-answer"><summary>参考答案</summary><ol><li>参数查询只是在运行时接收一个条件值，再按该值检索记录并显示动态集，不修改源数据，因此是交互式选择查询。</li><li>更新、删除会真实批量改数据；漏条件会把动作扩大到全表或超出预期的一组记录，备份可提供出错后的恢复路径。</li></ol></details></div>

@@ -1,0 +1,69 @@
+<h2>一、宏的概念与运行机制</h2>
+
+<h3>宏的概念、分类与宏设计器 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>不会写 VBA 的人，能不能让 Access 打开窗体、弹出提示、再发出蜂鸣声，而且点一次就自动完成？</p>
+<div class="tldr"><span class="kp">宏是一个或多个 Access 内置操作的有序集合；按存在形式分独立宏、嵌入宏和数据宏，在宏设计器中创建。</span></div>
+<p><strong>Why：</strong>宏把重复操作编排成自动化流程，又不用手写语法；理解三种存在位置，才能判断它是否出现在导航窗格、由谁调用。</p>
+<p><strong>What：</strong>一个宏由若干操作（宏操作）组成，例如 <code>MessageBox</code> 操作运行后弹窗。<span class="kp">独立宏</span>是导航窗格中可见的独立对象，有独立宏名；<span class="kp">嵌入宏</span>附着在窗体、报表、表或控件的事件属性中，导航窗格不可见，也没有独立宏名；<span class="kp">数据宏</span>针对表中的事件，如更新、删除记录。</p>
+<p><strong>How：</strong><span class="exp">进入「创建 --&gt; 宏与代码 --&gt; 宏」打开宏设计器（宏的设计视图）；从「添加新操作」下拉框选操作，或从右侧操作目录双击、拖入操作，然后在参数框设置名称、参数并保存。</span></p>
+<blockquote>易错：宏名和宏里的操作名不同。例如对象可命名为 Message，而其中包含的操作是 MessageBox；嵌入宏是对象的事件属性，不会自动成为导航窗格里的独立宏对象。</blockquote>
+
+<h3>宏的执行、事件、安全与调试 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>一个宏里依次放着打开表、打开窗体、弹消息三个操作，遇到错误时怎样让 Access 停下来，一步一步展示执行到哪？</p>
+<div class="tldr"><span class="kp">宏通常由上往下按动作顺序执行，条件宏只在条件成立时执行相应动作；事件由系统预定义并触发宏；安全设置位于信任中心，调试用单步执行。</span></div>
+<p><strong>Why：</strong>宏看似简单却可能删除数据或改变对象，因此需要事件驱动、信任限制和单步排错来保证可控。</p>
+<p><strong>What：</strong>宏可完成打开/关闭表、窗体、报表，打印报表、运行查询，显示提示，设置控件与窗口大小，导入导出与验证，数据库启动时执行操作，定制菜单等。<span class="kp">事件</span>是对象能识别和检测的动作，如单击、双击、获得焦点；对象有哪些事件由系统定义，用户不能改变。</p>
+<p><strong>How：</strong><span class="exp">安全：宏的安全由「信任中心」设置。运行：可直接运行宏，也可让窗体、报表或控件的事件触发。调试：打开宏 --&gt; 在宏设计器工具栏启用高亮「单步」 --&gt; 单击「执行」 --&gt; 在「单步执行宏」对话框点「单步执行」逐条看，点「继续」直接执行余下动作；出错会出现「操作失败」对话框。</span></p>
+<blockquote>易错：事件本身不是用户自定义动作，用户只能为已有事件绑定宏或过程；单步调试时宏并非完全自由运行，而是每到一步暂停供查看。</blockquote>
+
+<h2>二、宏操作、变量与创建方式</h2>
+
+<h3>宏操作的添加、修改与参数 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>宏的各个动作已经排好，后来发现两句先后颠倒，需要删掉重写整个宏吗？</p>
+<div class="tldr"><span class="kp">宏操作可从下拉列表或操作目录添加；可上下移动、删除、复制、粘贴调整顺序；多数操作通过参数框或拖入数据库对象设置参数。</span></div>
+<p><strong>Why：</strong>宏按从上到下的顺序执行，顺序就是控制流；参数决定操作针对哪个对象、传什么消息、打开什么模式。</p>
+<p><strong>What：</strong>课件把宏操作分为窗口管理、宏命令、筛选/查询/搜索、数据导入导出、数据库对象、数据输入、系统命令、用户界面命令等。常见参数包括对象名、视图、筛选条件、消息文本、按钮图标等。</p>
+<p><strong>How：</strong><span class="exp">添加：在「添加新操作」下拉框选择，或在操作目录双击/拖放。修改：选中操作后用上移、下移箭头；不需要则删除；相同操作可复制粘贴。设参数：直接键入或在下拉列表选择；也可把导航窗格中的表、窗体、报表等对象拖入宏，系统自动填入合适参数。</span></p>
+<blockquote>易错：宏组不是把多个操作简单并列，它是在一个宏对象中按子宏名组织多个宏；复制一个操作只复制该动作及其参数，不会复制整个数据库对象。</blockquote>
+
+<h3>临时变量及其操作 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>宏先记录当前时间，过几个操作后又要拿这个时间判断上午下午，中间的值放在哪里？</p>
+<div class="tldr"><span class="kp">临时变量是宏流程中全局可用的临时存储；用 SetTempVar 赋值，RemoveTempVar 删除一个，RemoveAllTempVars 删除全部，引用格式为 [TempVars]![变量名]。</span></div>
+<p><strong>Why：</strong>普通宏参数之间不会自动共享中间计算结果；临时变量让后续条件和消息能引用先前保存的值。</p>
+<p><strong>What：</strong>相关操作只有课件列出的三类：<code>SetTempVar</code> 把临时变量设为给定值；<code>RemoveTempVar</code> 删除指定临时变量；<code>RemoveAllTempVars</code> 删除所有临时变量。临时变量是全局性的，Access 一次最多定义 255 个。</p>
+<p><strong>How：</strong><span class="exp">先 <code>SetTempVar</code>：名称 <code>tk</code>、表达式 <code>Time()</code>；后续在条件或消息中用 <code>[TempVars]![tk]</code> 读取；用毕执行 <code>RemoveTempVar</code> 删除 <code>tk</code>，或 <code>RemoveAllTempVars</code> 清空全部。课件说明关闭数据库前已定义变量保留在内存，直到删除或数据库关闭。</span></p>
+<blockquote>易错：临时变量不属于某张表的字段，也不是 VBA 过程里的 Dim 局部变量；名称写错或提前删除后，后续引用就取不到值。定义多个变量不等于自动清除上一次的旧值，需要时主动 Remove。</blockquote>
+
+<h3>独立宏、宏组与AutoExec <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>想让数据库一打开就自动显示欢迎页，同时还想把几个相关宏收在一个对象里方便管理，分别有哪些机制？</p>
+<div class="tldr"><span class="kp">独立宏是导航窗格中可见的单独对象；宏组是一个对象中封装的多个有名字的宏；命名为 AutoExec 的独立宏会在打开数据库时自动运行，按住 Shift 打开可跳过。</span></div>
+<p><strong>Why：</strong>独立宏便于多处复用；宏组便于分类管理；AutoExec 是数据库启动自动化入口。名称和层级决定调用方式。</p>
+<p><strong>What：</strong><span class="kp">独立宏</span>以单独对象存在，保存后具有宏名，可在很多位置重复调用。<span class="kp">宏组</span>是宏的集合：一个宏组含一个或多个宏，一个宏含一个或多个宏操作；宏组主要提供组织方式，提高可读性，不改变各宏的执行。宏组不影响其中各宏的执行，调用时可写「宏组名.宏名」。</p>
+<p><strong>How：</strong><span class="exp">创建独立宏：创建 --&gt; 宏 --&gt; 选操作并设参数 --&gt; 重复添加 --&gt; 保存命名。例「打开学院信息」可包含 OpenForm 打开学院信息窗体及 MaximizeWindow 最大化。若要数据库启动时自动执行，将独立宏命名为 AutoExec；临时取消自动运行，在打开数据库时按住 Shift 键。</span></p>
+<table><thead><tr><th>名称</th><th>包含关系</th><th>示例</th></tr></thead><tbody><tr><td>宏操作</td><td>最小动作，如 MessageBox、OpenForm</td><td>一条弹消息命令</td></tr><tr><td>宏</td><td>一个或多个宏操作</td><td>依次弹消息、发蜂鸣</td></tr><tr><td>宏组</td><td>一个或多个有名字的宏</td><td>g-1、g-2 同属「宏组示例」</td></tr></tbody></table>
+<blockquote>易错：宏与宏组不是同一层级；AutoExec 必须是打开数据库时可直接识别的独立宏名，写进普通操作参数里不会产生启动效果。</blockquote>
+
+<h3>条件宏与窗体报表引用 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>同一个登录按钮，密码为 123 时打开学生表，其他输入时提示错误，宏怎样根据输入走不同分支？</p>
+<div class="tldr"><span class="kp">用 If 宏操作块写条件，可配合 Else If、Else；条件为 True 才执行对应动作。引用对象用 Forms![窗体名]…、Reports![报表名]… 的层次语法。</span></div>
+<p><strong>Why：</strong>真实业务需要判断；窗体、报表和控件中的当前值不在宏自身里，必须通过正确路径读取。</p>
+<p><strong>What：</strong><span class="kp">If</span> 宏操作通过表达式返回 True/False 决定是否执行；可嵌套或扩展 Else If、Else 实现多分支。对象引用：窗体 <code>Forms![窗体名]</code>；窗体属性 <code>Forms![窗体名].属性</code>；窗体控件 <code>Forms![窗体名]![控件名]</code> 或 <code>[Forms]![窗体名]![控件名]</code>；控件属性在末尾加 <code>.属性</code>。报表同理把 Forms 换成 Reports。</p>
+<p><strong>How：</strong><span class="exp">上午问候例：① SetTempVar 把 <code>tk</code> 设为 <code>Time()</code>；② If 条件 <code>Hour(Time())&lt;12</code> 为真，MessageBox 消息写 <code>="上午好！现在是" &amp; [TempVars]![tk]</code>；③ Else 分支显示「下午好！」；④ RemoveTempVar 删除 <code>tk</code>。登录例：把「用户验证」宏绑定到登录窗体「确定」按钮的单击事件，用 If 判断密码控件值，再 OpenForm 或 MessageBox 并清空输入。</span></p>
+<blockquote>易错：If 条件结果是逻辑值，不能把赋值表达式当条件；引用控件要用叹号层级并写对窗体/报表名，属性则用点号接在后面。字符拼接 `&amp;` 前后留空格。</blockquote>
+
+<h3>嵌入宏与子宏 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>只想让某个按钮被单击时运行一段自动化，没必要在导航窗格里多一个独立宏对象；一个宏里若又包含几个可单独调用的命名动作块，叫什么？</p>
+<div class="tldr"><span class="kp">嵌入宏直接绑定在窗体、报表或控件的事件属性中，导航窗格不可见且只为该事件服务；子宏是宏内用 Submacro 定义并命名的操作块，以「宏名.子宏名」调用。</span></div>
+<p><strong>Why：</strong>嵌入宏把逻辑留在使用现场，适合对象专用的事件处理；子宏让一个大宏内部模块化，多个入口按名称调用不同分支。</p>
+<p><strong>How：</strong><span class="exp">例6.4：打开「选课及成绩窗体」设计视图，选中「教师编号」控件，在属性表事件中找到单击事件，选择宏生成器并添加 OpenForm 等动作，使点击时打开「教师信息窗体」并定位当前教师。创建子宏：在宏设计器选择 <code>Submacro</code>，给它命名并填入若干操作；同一宏对象可包含多个子宏，导航窗格只显示外层宏名。</span></p>
+<table><thead><tr><th></th><th>嵌入宏</th><th>子宏</th></tr></thead><tbody><tr><td>位置</td><td>对象或控件的事件属性</td><td>某个宏对象内部</td></tr><tr><td>导航窗格</td><td>不单独显示</td><td>子宏名不显示，只显示外层宏</td></tr><tr><td>调用</td><td>附加的事件发生时自动触发</td><td>写「宏名.子宏名」按名调用</td></tr></tbody></table>
+<blockquote>易错：嵌入宏不是「放在窗体里的独立宏副本」，它已成为控件事件的属性；子宏也不是另一个导航宏对象。</blockquote>
+
+<h3>数据宏的类型与管理 <span class="tag-freq">高频</span></h3>
+<p><strong>Hook：</strong>数据正确性不一定等用户点按钮才检查：如果要在「学生成绩表」插入或更新记录的那一刻自动校验，应在表上放什么逻辑？</p>
+<div class="tldr"><span class="kp">数据宏用于在表事件（如添加、更新、删除）中加入逻辑；分事件数据宏和已命名数据宏，在数据表视图中管理，不显示在导航窗格的宏列表。</span></div>
+<p><strong>Why：</strong>传统宏依附窗体或按钮，数据宏直接跟随表的数据变化，即使修改来自其他入口也能触发；它适合表级自动化。</p>
+<p><strong>What：</strong><span class="kp">事件数据宏</span>由表事件触发，如记录插入后、更新后、删除后。<span class="kp">已命名的数据宏</span>等待按名称调用，类似表中的可复用逻辑。数据宏在「表格工具 --&gt; 表」相关界面管理，不在导航窗格「宏」对象中列独立条目。</p>
+<p><strong>How：</strong><span class="exp">在数据表视图打开表，进入表工具的数据宏管理界面，选择事件或添加已命名数据宏，在数据宏设计器从操作目录添加动作、填参数，保存后可编辑、重命名或删除。</span></p>
+<blockquote>易错：数据宏的处理对象是「表事件」；独立宏、嵌入宏主要服务应用流程。数据宏不在导航窗格宏列表中显示，也并不等于表里的计算字段或验证规则。</blockquote>
+<div class="checkpoint"><strong>本章综合自测</strong><ol><li>同样实现密码判断，独立宏、嵌入宏、事件数据宏分别由谁调用或触发？</li><li>宏中先用 Time() 存 tk，再在消息里引用它，应怎样写？</li></ol><details class="cp-answer"><summary>参考答案</summary><ol><li>独立宏可由用户、按钮或其他对象直接调用；嵌入宏由所附着的窗体、报表、控件事件触发；事件数据宏由表的数据事件触发。数据宏另有按名称调用的已命名类型。</li><li>先用 SetTempVar 把 tk 设为 Time()，后续写 [TempVars]![tk]，结束时 RemoveTempVar 删除 tk。</li></ol></details></div>

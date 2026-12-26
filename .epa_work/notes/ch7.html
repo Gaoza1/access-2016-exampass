@@ -1,0 +1,157 @@
+<h2>一、算法与 VBA 开发环境</h2>
+
+<h3>算法特征与三种基本结构 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>猜 1～100 的数，为什么每次问「比 50 大还是小」比逐个猜快得多？一串指令满足什么条件才算算法？</p>
+<div class="tldr"><span class="kp">算法是一组明确、有序的步骤，能在有限时间内产生一个或多个结果；基本结构为顺序、选择、循环。</span></div>
+<p><strong>Why：</strong>程序是算法的实现。判断流程图或语句块属于哪种结构，才能正确选择 If、For、Do 等工具。</p>
+<p><strong>What：</strong><span class="kp">有序集合</span>指指令排列有序；<span class="kp">明确步骤</span>指每步定义清楚、无歧义；<span class="kp">产生结果</span>指至少有一个输出；<span class="kp">有限终止</span>指有限步骤后结束，永不结束的过程不能叫算法。</p>
+<table><thead><tr><th>结构</th><th>执行方式</th><th>例子或 VBA 对应</th></tr></thead><tbody><tr><td>顺序</td><td>自上而下依次执行</td><td>交换两杯液体：借第三个空杯</td></tr><tr><td>选择</td><td>根据条件走不同分支</td><td>天晴爬山、下雨看书；If、Select Case</td></tr><tr><td>循环</td><td>重复相同指令序列</td><td>从1累加到100；For-Next、Do-Loop</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">限次循环预先知道次数或用计数变量控制，如抄写10次、累加1到100；条件循环次数不定，只在条件成立或未成立时继续，如「肚子饿就继续吃一口」。循环体里必须有使条件逐步变化并最终结束的处理。</span></p>
+<blockquote>易错：只有步骤而没有输出，或过程可能无限执行，都不满足课件对算法「产生结果并在有限时间终止」的要求；三种基本结构可以相互嵌套。</blockquote>
+
+<h3>进入VBA环境与创建简单过程 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>想在 Access 里写第一段宏做不到的计算程序，从哪里打开编辑器、模块和过程？</p>
+<div class="tldr"><span class="kp">按 Alt+F11 或从数据库工具/创建选项卡进入 Visual Basic；插入标准模块，在代码窗口新建 Sub 过程，命名保存后运行。</span></div>
+<p><strong>Why：</strong>VBA 代码必须放在模块或对象类模块中，不能直接写在普通表单元格里；过程是执行与变量生命周期的基本单位。</p>
+<p><strong>What：</strong>进入 VBE 的课件方法：数据库工具 --&gt; 宏 --&gt; Visual Basic；创建 --&gt; 宏与代码 --&gt; Visual Basic；或快捷键 Alt+F11。VBE 常见工程资源管理器、属性窗口、代码窗口。</p>
+<p><strong>How：</strong><span class="exp">在代码窗口选择「插入 --&gt; 模块」，再选择「插入 --&gt; 过程」，名称输入 <code>hello</code>，确定后在 <code>Sub hello()</code> 与 <code>End Sub</code>之间写语句，例如 <code>MsgBox "Hello VBA"</code>。保存模块并命名，再把光标放在过程中运行；也可创建用户窗体过程。</span></p>
+<blockquote>易错：模块名与过程名是不同概念；过程名用于调用，模块是保存代码的对象。按 Alt+F11 只打开编辑器，新建模块或过程还需在 VBE 内完成。</blockquote>
+
+<h2>二、数据类型、变量与表达式</h2>
+
+<h3>VBA数据类型 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>同样是整数，为什么 Integer 只能到 32767，而 Long 能存得更大？为什么金额不应随便用 Single？</p>
+<div class="tldr"><span class="kp">数据类型决定占用字节、取值范围、可做运算和精度；常用 Byte、Integer、Long、Single、Double、Currency、String、Date、Boolean、Variant、Object。</span></div>
+<p><strong>Why：</strong>存储空间和精度有限；选得太小会溢出，选浮点数存金额可能产生舍入误差，选 Variant 则失去类型约束。</p>
+<table><thead><tr><th>类型</th><th>字节</th><th>课件要点</th></tr></thead><tbody><tr><td>Byte</td><td>1</td><td>无符号整数 0～255</td></tr><tr><td>Integer</td><td>2</td><td>有符号整数 -32768～32767，类型符 <code>%</code></td></tr><tr><td>Long</td><td>4</td><td>-2147483648～2147483647，类型符 <code>&amp;</code></td></tr><tr><td>Single</td><td>4</td><td>单精度浮点，约 7 位有效数字</td></tr><tr><td>Double</td><td>8</td><td>双精度浮点，约 15 位有效数字</td></tr><tr><td>Decimal</td><td>14</td><td>十进制小数，一般不直接用来定义变量</td></tr><tr><td>Currency</td><td>8</td><td>定点货币，小数点后4位、前15位</td></tr><tr><td>String</td><td>按需</td><td>变长或定长字符串，类型符 <code>$</code></td></tr><tr><td>Date</td><td>8</td><td>日期时间常量用 <code>#</code> 包围，如 <code>#2019-4-20#</code></td></tr><tr><td>Boolean</td><td>2</td><td>True/False；参与数值运算时 True=-1、False=0</td></tr><tr><td>Variant</td><td>16</td><td>未声明类型时的默认类型，几乎可放任意值</td></tr><tr><td>Object</td><td>4</td><td>保存对象引用地址</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp">选型：小计数用 Integer，较大整数用 Long；普通带小数运算用 Double；金额用 Currency；姓名用 String；日期用 Date；逻辑用 Boolean。应尽量显式声明具体类型，减少 Variant 带来的隐性错误。</span></p>
+<blockquote>易错：Integer「整型」范围不等于数学上的全部整数；Single 与 Double 的位数和有效期不同；Boolean 与数值转换时 True 是 -1，并非 1。</blockquote>
+
+<h3>常量、变量、作用域与生存周期 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>一个计数器放在过程里，每次调用都从零；放到某模块中别的过程看不到；写成 Static 后为什么能记住上次结果？</p>
+<div class="tldr"><span class="kp">变量存放可变化的临时数据，常量存放不可变值；声明关键字与位置共同决定作用域，Dim/Static 决定过程结束时是否保留值。</span></div>
+<p><strong>Why：</strong>同名变量在不同范围可能互相遮住；共享范围过大易污染，过小又无法跨过程保存状态。</p>
+<p><strong>What：</strong><span class="kp">标识符</span>以字母（中英文）或下划线开头，由字母、下划线、数字组成；长度不超过255，不能含空格、小数点、运算符等，不用保留字，同一有效范围不重名。建议用类型缩写加有意义单词，如 <code>strName</code>，名字不超过25位更好。</p>
+<p><strong>How：</strong><span class="exp">声明：<code>Dim strName As String</code>；一行多变量 <code>Dim x As Single, y As Double</code>，各变量须各自写类型；<code>Dim a, b As Integer</code> 中只有 b 是 Integer，a 默认 Variant。类型符：<code>Dim strName$</code>。赋值：<code>变量名 = 表达式</code>。隐式定义如 <code>Score=90</code> 会默认 Variant，建议显式声明。常量：<code>Const PI As Single = 3.14159</code>，符号常量声明时初始化，之后不能改；vbRed、vbBlue 等为系统常量。</span></p>
+<table><thead><tr><th>范围/生命</th><th>声明位置与关键字</th><th>可访问范围或行为</th></tr></thead><tbody><tr><td>局部变量</td><td>Sub…End Sub 过程内，Dim 或 Static</td><td>仅本过程可引用</td></tr><tr><td>模块级变量</td><td>模块通用声明段，Dim/Private/Static</td><td>本模块所有过程可引用</td></tr><tr><td>全局变量</td><td>标准模块通用声明段 Public</td><td>工程中所有模块过程可引用</td></tr><tr><td>动态变量</td><td>过程内 Dim</td><td>过程结束释放，下次重新初始化</td></tr><tr><td>静态变量</td><td>过程内 Static</td><td>过程结束保留值，下次仍可用上次结果</td></tr></tbody></table>
+<blockquote>易错：模块级变量不是全局变量；Public 放在标准模块通用声明段才成为全局。静态变量保留的是同一过程多次调用之间的值，不代表其他过程也能访问它。</blockquote>
+
+<h3>运算符、优先级与表达式 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong><code>123 + "456"</code>、<code>123 &amp; "456"</code>、<code>123 + "abc"</code> 的结果为什么不同？一个混合式子里先算乘方还是先算逻辑与？</p>
+<div class="tldr"><span class="kp">VBA 运算符分算术、字符串、关系、逻辑四类；总体优先级为算术 --&gt; 字符串 --&gt; 关系 --&gt; 逻辑。</span></div>
+<p><strong>Why：</strong>同一符号 <code>+</code> 会根据操作数类型表现成算术加或字符串连接；优先级不清会算错结果或触发类型不匹配。</p>
+<p><strong>What：</strong><span class="kp">算术</span>从高到低：<code>^</code> 乘方，取负号，<code>* /</code>，<code>\</code> 整除，<code>Mod</code> 求余，<code>+ -</code>。例 <code>3^2=9</code>，<code>3/2=1.5</code>，<code>3\2=1</code>，<code>23 Mod 10=3</code>。<span class="kp">关系</span>：<code>&lt; &lt;= &gt; &gt;= = &lt;&gt;</code>，返回 True/False；字符串从左到右比字符编码，一般规律为汉字 &gt; 小写字母 &gt; 大写字母 &gt; 数字 &gt; 空格 &gt; 控制符。</p>
+<table><thead><tr><th>运算</th><th><code>&amp;</code></th><th><code>+</code></th></tr></thead><tbody><tr><td>任一侧为非字符串数字</td><td>自动转为字符再连接，如 123 &amp; "456" 得 "123456"</td><td>数值间做加法；数字字符与数值可能转数值相加</td></tr><tr><td>两侧为字符</td><td>连接成新字符串</td><td>也可连接字符</td></tr><tr><td>数值与非数字字符</td><td>仍按字符连接</td><td>类型不匹配错误</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp"><code>"abc" &amp; "cde"</code> 得 <code>"abcde"</code>；<code>123 + "456"</code> 得数值 579；<code>123 &amp; "456"</code> 得字符串 "123456"；<code>123 + "abc"</code> 报错。字符串变量后面使用 <code>&amp;</code> 时，变量与 <code>&amp;</code> 间应留空格，避免把 <code>&amp;</code> 当 Long 类型符。</span></p>
+<p><strong>What：</strong><span class="kp">逻辑运算</span>：Not 取反；And 两个都真才真；Or 有一个真即真；Xor 两个结果不同才真。例 <code>Not True=False</code>，<code>True And False=False</code>，<code>True Or False=True</code>，<code>True Xor True=False</code>。</p>
+<blockquote>易错：整除 <code>\</code> 与浮点除法 <code>/</code> 不同；Mod 求余；字符串比较区分大小写；逻辑值 True 可作 -1 参与数算。多个运算混合时先算术、再连接、再关系、最后逻辑。</blockquote>
+
+<h3>VBA标准内部函数 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>取绝对值、四舍五入、截取身份证前几位、从日期拆出年份、把输入框文字转成数字，各应调用哪个现成函数？</p>
+<div class="tldr"><span class="kp">内部函数按“函数名(参数列表)”调用，分算术、字符串、日期时间、转换等类；掌握名称、参数和返回类型即可直接复用。</span></div>
+<p><strong>Why：</strong>函数把常用算法封装起来，避免自己重复写；不同取整函数对负数结果不同，是高频陷阱。</p>
+<table><thead><tr><th>类别</th><th>函数</th><th>课件示例或规则</th></tr></thead><tbody><tr><td>算术</td><td><code>Abs(x)</code>、<code>Sqr(x)</code>、<code>Sgn(x)</code></td><td>绝对值；平方根要求 x≥0；符号返回 1、0、-1</td></tr><tr><td>取整/舍入</td><td><code>Fix(x)</code>、<code>Int(x)</code>、<code>Round(x,y)</code></td><td>Fix 直接舍小数；Int 取不大于 x 的最大整数；Round 按奇进偶舍保留 y 位</td></tr><tr><td>随机</td><td><code>Rnd(x)</code>、<code>Randomize</code></td><td>产生 [0,1) 随机数；x&lt;0 同一次结果相同，x&gt;0 新随机数，x=0 最近生成的数，省略默认大于0；用 Randomize 初始化序列</td></tr><tr><td>字符串</td><td><code>Left(s,n)</code>、<code>Right(s,n)</code>、<code>Mid(s,n,x)</code>、<code>Len(s)</code></td><td>取左/右/从第 n 位起 x 个字符；Mid 省略 x 则取到末尾；Len 求长度</td></tr><tr><td>日期时间</td><td><code>Date()</code>、<code>Time()</code>、<code>Now()</code>、<code>Year/Month/Day(d)</code></td><td>当前日期、当前时间、当前日期时间；拆出年、月、日</td></tr><tr><td>转换</td><td><code>Val(s)</code>、<code>Asc(s)</code>、<code>Chr(n)</code>、<code>Str(n)</code></td><td>字符串转数值；取首字符 ASCII；编码转字符；数值转字符串</td></tr></tbody></table>
+<p><strong>How：</strong><span class="exp"><code>Abs(-9)=9</code>；<code>Fix(3.14)=3</code>，<code>Int(-3.6)=-4</code>；<code>Round(3.25,1)=3.2</code>、<code>Round(3.35,1)=3.4</code>；<code>Mid("1234",2,2)="23"</code>；<code>Val("123")=123</code>；<code>Asc("abc")=97</code>，<code>Chr(65)="A"</code>。</span></p>
+<blockquote>易错：Fix(-3.6) 得 -3，而 Int(-3.6) 得 -4；Round 是奇进偶舍，不能简单理解为所有 .5 都进位；Rnd 返回小数，生成整数区间还需乘范围、取整并平移。</blockquote>
+
+<h3>书写规则、注释与输入输出 <span class="tag-key">重点</span></h3>
+<p><strong>Hook：</strong>对话框要让用户从「是、否、取消」中选择，并在标题栏写名字，MsgBox 的哪些参数控制这些行为？输入框返回的为什么总是字符串？</p>
+<div class="tldr"><span class="kp">VBA 不区分大小写并自动规范；单行最多255个字符，可用冒号隔开多条语句；注释用 Rem 或单引号；MsgBox 输出消息并返回按钮结果，InputBox 接收输入并返回字符串。</span></div>
+<p><strong>Why：</strong>规则保证代码可读且能被解析；输入函数返回 String，做算术前常需 Val 转换，否则可能进行字符串连接或类型错误。</p>
+<p><strong>What：</strong>关键字自动首字母大写，多词关键字逐词首字母大写；用户变量、过程名以第一次定义形式为准。注释以 <code>Rem</code> 或单引号 <code>'</code> 开头，不编译执行，VBE 中以绿色显示。缩进只帮助体现逻辑嵌套。</p>
+<p><strong>How：</strong><span class="exp"><code>MsgBox(prompt[, buttons][, title])</code>：prompt 必填；buttons 可选，可组合按钮组、图标、默认按钮常量，如 <code>vbYesNoCancel</code>、<code>vbInformation</code>、<code>vbDefaultButton3</code>；title 可选。例：<br><code>x = MsgBox("VBA", vbYesNoCancel + vbInformation + vbDefaultButton3, "Hello")</code><br>MsgBox 返回用户按下的按钮代码，如 vbYes=6、vbNo=7、vbCancel=2。<code>InputBox(prompt[,title][,default])</code> 返回字符串，例：<code>score = Val(InputBox("成绩", "录入"))</code>。</span></p>
+<table><thead><tr><th>常量组</th><th>例子</th></tr></thead><tbody><tr><td>按钮组</td><td>vbOKOnly、vbOKCancel、vbAbortRetryIgnore、vbYesNoCancel、vbYesNo、vbRetryCancel</td></tr><tr><td>图标</td><td>vbCritical、vbQuestion、vbExclamation、vbInformation</td></tr><tr><td>默认按钮</td><td>vbDefaultButton1～vbDefaultButton4</td></tr><tr><td>返回值</td><td>vbOK=1、vbCancel=2、vbAbort=3、vbRetry=4、vbIgnore=5、vbYes=6、vbNo=7</td></tr></tbody></table>
+<blockquote>易错：buttons 的各组常量用 <code>+</code> 组合；MsgBox 返回按钮编号，InputBox 返回字符串。表单成绩做大小比较前先用 Val 转数值，否则文本比较规则可能给出错误结果。</blockquote>
+
+<h2>三、结构化程序设计与窗体事件</h2>
+
+<h3>If与Select Case选择结构 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>成绩要分成不及格、及格、良好、优秀四档；若每个分支判断同一变量，哪种结构比层层 ElseIf 更清楚？</p>
+<div class="tldr"><span class="kp">单行 If 适合简单二选一；块 If 可写 ElseIf 多分支；Select Case 对同一测试表达式列多个 Case，更适合清晰的等值或范围分派。</span></div>
+<p><strong>Why：</strong>条件从上到下判断，命中一个分支后其余分支不再执行；安排条件边界顺序能避免重叠或漏档。</p>
+<p><strong>What：</strong>单行：<code>If 条件 Then 语句1 Else 语句2</code>，Else 可省略。<span class="kp">块 If</span>：<code>If…Then … ElseIf…Then … Else … End If</code>。<span class="kp">Select Case 测试表达式</span> 后接若干 <code>Case 表达式</code>，最后可 <code>Case Else</code>，以 <code>End Select</code> 结束。Case 值域可写：①列表 <code>Case 2,4,6,8</code>；②范围 <code>Case 1 To 5</code>，较小值写前；③比较 <code>Case Is &lt; 12</code>。</p>
+<pre><code>If score &lt; 60 Then
+    r = "不及格"
+ElseIf score &lt; 80 Then
+    r = "及格"
+ElseIf score &lt; 90 Then
+    r = "良好"
+Else
+    r = "优秀"
+End If
+
+Select Case mon
+    Case 2
+        d = 28
+    Case 4, 6, 9, 11
+        d = 30
+    Case Else
+        d = 31
+End Select</code></pre>
+<p><strong>How：</strong><span class="exp">成绩例中先判断 <code>&lt;60</code>，未命中则隐含已经 ≥60，因此下一句只写 <code>&lt;80</code> 就能表示 60～79；月份例让 Case Else 承担剩余 31 天的月份。</span></p>
+<blockquote>易错：块 If 必须以 End If 收尾；ElseIf 与 Else If 的书写和含义需按课件规范使用；Select Case 每个 Case 只是候选值域，命中一个即跳出，且 Case Else 应在最后兜底。</blockquote>
+
+<h3>For与Do循环结构 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>把 1 到 100 相加，为什么循环变量会自动变化而总和变量必须在循环前清零、在循环体内累加？</p>
+<div class="tldr"><span class="kp">For-Next 适合已知次数的计数循环，初值、终值、步长控制次数；Do While…Loop 适合次数未知、由条件决定是否继续的条件循环。</span></div>
+<p><strong>Why：</strong>For 自动更新计数变量，减少忘记自增导致的死循环；Do 循环需要自行保证条件最终变假。</p>
+<p><strong>What：</strong><code>For 循环变量=初始值 To 终止值 Step 步长 … Next 循环变量</code>。步长省略为1；步长为正时初值大于终值则体一次也不执行；每次到 Next 后变量自动增加步长，超过终值结束。若步长为负，则递减直到小于终值结束。</p>
+<pre><code>S = 0
+For i = 1 To 100
+    S = S + i
+Next i
+MsgBox S
+
+' 1～100中能被3整除的数的个数
+c = 0
+For i = 1 To 100
+    If i Mod 3 = 0 Then c = c + 1
+Next i
+
+i = 1: s = 0
+Do While i &lt;= 100
+    s = s + i
+    i = i + 1
+Loop</code></pre>
+<p><strong>How：</strong>求和：初值 <code>S=0</code>，每次把当前 <code>i</code> 累加；计数：初值 <code>c=0</code>，仅当 <code>i Mod 3=0</code> 时加1。Do While 在每轮开始前测试条件，真则执行循环体，循环体中 <code>i=i+1</code> 是走向终止的关键。</p>
+<blockquote>易错：累加器、计数器不清零会夹带上一次结果；Do While 体内若没有改变条件变量的语句就可能无限循环；For 的 Step 可以是负数，不能只记正向递增。</blockquote>
+
+<h3>宏与VBA互操作 <span class="tag-freq">高频</span></h3>
+<p><strong>Hook：</strong>现成宏想变成可编辑的 VBA 代码，或者 VBA 过程想重复调用已保存的宏，各用什么入口？</p>
+<div class="tldr"><span class="kp">宏可通过「将宏转换为 Visual Basic 代码」生成 VBA；VBA 中通过 DoCmd.RunMacro 运行已有宏。</span></div>
+<p><strong>Why：</strong>转换帮助从可视化宏过渡到可精细控制的 VBA；RunMacro 则让 VBA 复用已有自动化而不必重写。</p>
+<p><strong>What：</strong>宏转换步骤：创建宏 --&gt; 添加并设置操作（如 MessageBox） --&gt; 单击「将宏转换为 Visual Basic 代码」 --&gt; 在转换对话框确认 --&gt; VBE 中查看生成的模块/过程。<span class="kp">DoCmd.RunMacro</span> 语法：<code>DoCmd.RunMacro 宏名[, 重复次数][, 重复表达式]</code>。宏名必选；重复次数为最多运行次数，次数与表达式均空时运行一次；重复表达式每次运行后计算，结果为 False（0）就停止。</p>
+<p><strong>How：</strong><span class="exp">例：先创建名为「宏1」的 MessageBox 宏；在标准模块过程写 <code>DoCmd.RunMacro "宏1"</code> 后运行即弹出宏消息。若宏在宏组中，宏名写作 <code>宏组名.宏名</code>。</span></p>
+<blockquote>易错：转换宏会生成新的 VBA 代码对象，原宏是否保留取决于转换对话框选项，并不自动等于删掉原宏；RunMacro 的宏名必填，重复表达式只在有需要时设置。</blockquote>
+
+<h3>VBA窗体事件与加法自测程序 <span class="tag-must">必考</span></h3>
+<p><strong>Hook：</strong>窗体上点「出题」就随机生成两个数，点「判分」再比较输入答案，VBA 怎样知道是哪一次点击、哪一个文本框？</p>
+<div class="tldr"><span class="kp">在控件属性表的事件属性中选「事件过程」，会生成形如 Private Sub 控件名_Click() 的代码；事件触发时读取控件、计算并用 MsgBox 反馈。</span></div>
+<p><strong>Why：</strong>按钮本身不会自动做业务；事件过程把「用户动作」和「VBA 语句」绑定，使界面从展示变成交互程序。</p>
+<p><strong>What：</strong>步骤一：在窗体设计视图添加三个文本框、两个标签和两个按钮并改标题。步骤二：分别选中「出题」「判分」按钮，属性表事件选项卡的「单击」选「事件过程」，点省略号进入代码窗口。步骤三：切换窗体视图运行，查看对错反馈。</p>
+<pre><code>Private Sub Command7_Click()       ' 出题
+    Randomize
+    a = Fix(Rnd() * 90) + 10
+    b = Fix(Rnd() * 90) + 10
+    Text0.SetFocus
+    Text0.Text = a
+    Text2.SetFocus
+    Text2.Text = b
+End Sub
+
+Private Sub Command8_Click()       ' 判分
+    Text5.SetFocus
+    c = Val(Text5.Text)
+    Text0.SetFocus
+    a = Val(Text0.Text)
+    Text2.SetFocus
+    b = Val(Text2.Text)
+    If a + b = c Then
+        MsgBox "恭喜答对！"
+    Else
+        MsgBox "错了！"
+    End If
+End Sub</code></pre>
+<p><strong>How：</strong><span class="exp">随机数 <code>Fix(Rnd()*90)+10</code> 先生成 0～89 的整数，再平移为 10～99 的两位数；写出题到 Text0、Text2。判分时用 <code>Val(控件.Text)</code> 把字符答案、两个加数转数值，再比较 <code>a+b=c</code>。实际项目应使用有意义的控件名，如 cmdNew、txtAnswer。</span></p>
+<blockquote>易错：忘记 Randomize 容易每次得到同一随机序列；Rnd 本身是 [0,1) 小数，必须放大、取整并平移；文本内容要用 Val 转数值，事件过程名必须与控件事件绑定，不能另起一个从不被调用的普通 Sub。</blockquote>
+<div class="checkpoint"><strong>本章综合自测</strong><ol><li>为什么过程内用 Dim 的累加器每次调用从头开始，换成 Static 后却能接着累加？</li><li>For 与 Do While 循环各自靠什么保证最终结束？</li></ol><details class="cp-answer"><summary>参考答案</summary><ol><li>Dim 局部变量在过程结束时释放，下次重新初始化；Static 局部静态变量只在本过程内可见，但过程结束后保留值，下一次调用沿用上次结果。</li><li>For 由初值、终值、步长控制，每次 Next 自动更新循环变量直至越过终值；Do While 没有自动计数，必须在循环体中改变控制变量或状态，使条件最终为 False。</li></ol></details></div>

@@ -1,0 +1,110 @@
+{
+  "chapter_id": "ch8",
+  "label": "8 VBA数据库编程",
+  "kcs": [
+    {
+      "id": "kc8.1",
+      "label": "数据库引擎与Access应用体系",
+      "type": "concept",
+      "importance": "key",
+      "deps": [
+        "kc7.2"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第8章.pdf/1-9"
+      ]
+    },
+    {
+      "id": "kc8.2",
+      "label": "UDA与数据库访问接口",
+      "type": "concept",
+      "importance": "must",
+      "deps": [
+        "kc8.1"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第8章.pdf/10-13"
+      ]
+    },
+    {
+      "id": "kc8.3",
+      "label": "DAO引用、对象模型与访问步骤",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc8.1",
+        "kc8.2",
+        "kc7.3",
+        "kc7.4"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第8章.pdf/14-18"
+      ]
+    },
+    {
+      "id": "kc8.4",
+      "label": "ADO引用、对象模型与访问步骤",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc8.1",
+        "kc8.2",
+        "kc7.3",
+        "kc7.4"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第8章.pdf/19-25"
+      ]
+    },
+    {
+      "id": "kc8.5",
+      "label": "通用数据库访问实例与练习",
+      "type": "procedure",
+      "importance": "key",
+      "deps": [
+        "kc8.3",
+        "kc8.4",
+        "kc7.11"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第8章.pdf/26-38"
+      ]
+    },
+    {
+      "id": "kc8.6",
+      "label": "记录集遍历、移动与资源释放",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc8.3",
+        "kc8.4",
+        "kc7.9"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第8章.pdf/39-46"
+      ]
+    },
+    {
+      "id": "kc8.7",
+      "label": "用SQL与ADO完善数据库和窗体",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc8.5",
+        "kc8.6",
+        "kc3.10",
+        "kc7.11"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第8章.pdf/47-52"
+      ]
+    }
+  ]
+}

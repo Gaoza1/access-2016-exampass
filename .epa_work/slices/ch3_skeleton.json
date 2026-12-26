@@ -1,0 +1,156 @@
+{
+  "chapter_id": "ch3",
+  "label": "3 查询",
+  "kcs": [
+    {
+      "id": "kc3.1",
+      "label": "查询的本质、功能与类型",
+      "type": "concept",
+      "importance": "must",
+      "deps": [
+        "kc1.7",
+        "kc2.2"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第3章.pdf/1-10"
+      ]
+    },
+    {
+      "id": "kc3.2",
+      "label": "查询视图与向导",
+      "type": "procedure",
+      "importance": "key",
+      "deps": [
+        "kc3.1"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第3章.pdf/11-16"
+      ]
+    },
+    {
+      "id": "kc3.3",
+      "label": "查询条件：常量、运算符与函数",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc3.1"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第3章.pdf/17-26"
+      ]
+    },
+    {
+      "id": "kc3.4",
+      "label": "选择查询设计网格与参数查询",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc3.1",
+        "kc3.2",
+        "kc3.3"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第3章.pdf/27-31"
+      ]
+    },
+    {
+      "id": "kc3.5",
+      "label": "查询统计与计算字段",
+      "type": "procedure",
+      "importance": "key",
+      "deps": [
+        "kc3.3",
+        "kc3.4"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第3章.pdf/32-33"
+      ]
+    },
+    {
+      "id": "kc3.6",
+      "label": "交叉表查询",
+      "type": "procedure",
+      "importance": "freq",
+      "deps": [
+        "kc3.4"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第3章.pdf/34-35"
+      ]
+    },
+    {
+      "id": "kc3.7",
+      "label": "操作查询与备份意识",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc3.1",
+        "kc3.4"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第3章.pdf/36-40"
+      ]
+    },
+    {
+      "id": "kc3.8",
+      "label": "SELECT基础、条件与统计查询",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc3.3"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第3章.pdf/41-46"
+      ]
+    },
+    {
+      "id": "kc3.9",
+      "label": "排序、分组、多表、联合与传递查询",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc3.5",
+        "kc3.8"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第3章.pdf/47-51"
+      ]
+    },
+    {
+      "id": "kc3.10",
+      "label": "SQL数据定义与数据操纵",
+      "type": "procedure",
+      "importance": "key",
+      "deps": [
+        "kc3.8",
+        "kc3.7"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第3章.pdf/52-57"
+      ]
+    },
+    {
+      "id": "kc3.11",
+      "label": "编辑与使用查询",
+      "type": "fact",
+      "importance": "info",
+      "deps": [
+        "kc3.4"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第3章.pdf/58-59"
+      ]
+    }
+  ]
+}

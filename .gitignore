@@ -1,0 +1,11 @@
+# ExamPass regenerated raster caches
+.epa_work/chapters/*/_images/
+.epa_work/chapters/*/_slides/
+
+# Local editor / OS noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+__pycache__/
+*.pyc
+*.tmp

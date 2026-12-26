@@ -1,0 +1,155 @@
+{
+  "chapter_id": "ch7",
+  "label": "7 VBA程序设计基础",
+  "kcs": [
+    {
+      "id": "kc7.1",
+      "label": "算法特征与三种基本结构",
+      "type": "concept",
+      "importance": "must",
+      "deps": [],
+      "is_hub": false,
+      "source_refs": [
+        "第7章.pdf/1-13"
+      ]
+    },
+    {
+      "id": "kc7.2",
+      "label": "进入VBA环境与创建简单过程",
+      "type": "procedure",
+      "importance": "key",
+      "deps": [
+        "kc7.1"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第7章.pdf/14-28"
+      ]
+    },
+    {
+      "id": "kc7.3",
+      "label": "VBA数据类型",
+      "type": "fact",
+      "importance": "must",
+      "deps": [],
+      "is_hub": false,
+      "source_refs": [
+        "第7章.pdf/29-43"
+      ]
+    },
+    {
+      "id": "kc7.4",
+      "label": "常量、变量、作用域与生存周期",
+      "type": "concept",
+      "importance": "must",
+      "deps": [
+        "kc7.3"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第7章.pdf/44-60"
+      ]
+    },
+    {
+      "id": "kc7.5",
+      "label": "运算符、优先级与表达式",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc7.3",
+        "kc7.4"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第7章.pdf/61-69"
+      ]
+    },
+    {
+      "id": "kc7.6",
+      "label": "VBA标准内部函数",
+      "type": "procedure",
+      "importance": "key",
+      "deps": [
+        "kc7.5"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第7章.pdf/70-79"
+      ]
+    },
+    {
+      "id": "kc7.7",
+      "label": "书写规则、注释与输入输出",
+      "type": "procedure",
+      "importance": "key",
+      "deps": [
+        "kc7.3",
+        "kc7.4",
+        "kc7.5"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第7章.pdf/80-88"
+      ]
+    },
+    {
+      "id": "kc7.8",
+      "label": "If与Select Case选择结构",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc7.5",
+        "kc7.7"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第7章.pdf/89-96"
+      ]
+    },
+    {
+      "id": "kc7.9",
+      "label": "For与Do循环结构",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc7.5",
+        "kc7.8"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第7章.pdf/97-102"
+      ]
+    },
+    {
+      "id": "kc7.10",
+      "label": "宏与VBA互操作",
+      "type": "procedure",
+      "importance": "freq",
+      "deps": [
+        "kc6.5",
+        "kc6.6",
+        "kc7.2"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第7章.pdf/103-116"
+      ]
+    },
+    {
+      "id": "kc7.11",
+      "label": "VBA窗体事件与加法自测程序",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc4.6",
+        "kc7.6",
+        "kc7.8",
+        "kc7.9"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第7章.pdf/117-125"
+      ]
+    }
+  ]
+}

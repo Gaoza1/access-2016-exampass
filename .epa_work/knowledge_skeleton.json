@@ -1,0 +1,121 @@
+{
+  "title": "Access 2016 数据库应用基础 · ExamPass 期末复习",
+  "chapters": [
+    {
+      "id": "ch1",
+      "label": "1 数据库概述",
+      "kcs": [
+        {"id":"kc1.1","label":"数据、数据库与DBMS","type":"concept","importance":"must","deps":[],"is_hub":true,"source_refs":["第1章.pdf/1-9"]},
+        {"id":"kc1.2","label":"数据库系统组成与数据管理三阶段","type":"concept","importance":"key","deps":["kc1.1"],"is_hub":false,"source_refs":["第1章.pdf/10-13"]},
+        {"id":"kc1.3","label":"数据模型与三要素","type":"principle","importance":"must","deps":["kc1.1"],"is_hub":true,"source_refs":["第1章.pdf/14-16"]},
+        {"id":"kc1.4","label":"E-R模型与三类联系","type":"procedure","importance":"must","deps":["kc1.3"],"is_hub":true,"source_refs":["第1章.pdf/17-21"]},
+        {"id":"kc1.5","label":"关系模型术语与二维表","type":"concept","importance":"must","deps":["kc1.3","kc1.4"],"is_hub":false,"source_refs":["第1章.pdf/22-25"]},
+        {"id":"kc1.6","label":"数据库设计原则与逻辑表设计","type":"procedure","importance":"must","deps":["kc1.3","kc1.4","kc1.5"],"is_hub":false,"source_refs":["第1章.pdf/26-33"]},
+        {"id":"kc1.7","label":"Access六类数据库对象","type":"concept","importance":"key","deps":["kc1.1"],"is_hub":false,"source_refs":["第1章.pdf/34-39"]},
+        {"id":"kc1.8","label":"Access主界面与快速访问工具栏","type":"fact","importance":"info","deps":["kc1.7"],"is_hub":false,"source_refs":["第1章.pdf/40-43"]}
+      ]
+    },
+    {
+      "id": "ch2",
+      "label": "2 数据库和表",
+      "kcs": [
+        {"id":"kc2.1","label":"创建、打开与关闭数据库","type":"procedure","importance":"key","deps":["kc1.7"],"is_hub":false,"source_refs":["第2章.pdf/1-13"]},
+        {"id":"kc2.2","label":"表的组成、字段命名与数据类型","type":"concept","importance":"must","deps":["kc1.5"],"is_hub":true,"source_refs":["第2章.pdf/14-21"]},
+        {"id":"kc2.3","label":"建表与主键","type":"procedure","importance":"must","deps":["kc2.2"],"is_hub":true,"source_refs":["第2章.pdf/22-27"]},
+        {"id":"kc2.4","label":"字段属性与索引","type":"procedure","importance":"must","deps":["kc2.2","kc2.3"],"is_hub":false,"source_refs":["第2章.pdf/28-40"]},
+        {"id":"kc2.5","label":"表间关系与参照完整性","type":"principle","importance":"must","deps":["kc2.3"],"is_hub":true,"source_refs":["第2章.pdf/41-46"]},
+        {"id":"kc2.6","label":"输入数据、查阅列表与导入外部数据","type":"procedure","importance":"key","deps":["kc2.3","kc2.4"],"is_hub":false,"source_refs":["第2章.pdf/47-56"]},
+        {"id":"kc2.7","label":"维护表结构与调整表格式","type":"procedure","importance":"info","deps":["kc2.3"],"is_hub":false,"source_refs":["第2章.pdf/57-69"]},
+        {"id":"kc2.8","label":"表中记录排序","type":"procedure","importance":"freq","deps":["kc2.3"],"is_hub":false,"source_refs":["第2章.pdf/70-76"]},
+        {"id":"kc2.9","label":"表中记录筛选","type":"procedure","importance":"key","deps":["kc2.8"],"is_hub":false,"source_refs":["第2章.pdf/77-85"]}
+      ]
+    },
+    {
+      "id": "ch3",
+      "label": "3 查询",
+      "kcs": [
+        {"id":"kc3.1","label":"查询的本质、功能与类型","type":"concept","importance":"must","deps":["kc1.7","kc2.2"],"is_hub":false,"source_refs":["第3章.pdf/1-10"]},
+        {"id":"kc3.2","label":"查询视图与向导","type":"procedure","importance":"key","deps":["kc3.1"],"is_hub":false,"source_refs":["第3章.pdf/11-16"]},
+        {"id":"kc3.3","label":"查询条件：常量、运算符与函数","type":"procedure","importance":"must","deps":["kc3.1"],"is_hub":true,"source_refs":["第3章.pdf/17-26"]},
+        {"id":"kc3.4","label":"选择查询设计网格与参数查询","type":"procedure","importance":"must","deps":["kc3.1","kc3.2","kc3.3"],"is_hub":true,"source_refs":["第3章.pdf/27-31"]},
+        {"id":"kc3.5","label":"查询统计与计算字段","type":"procedure","importance":"key","deps":["kc3.3","kc3.4"],"is_hub":false,"source_refs":["第3章.pdf/32-33"]},
+        {"id":"kc3.6","label":"交叉表查询","type":"procedure","importance":"freq","deps":["kc3.4"],"is_hub":false,"source_refs":["第3章.pdf/34-35"]},
+        {"id":"kc3.7","label":"操作查询与备份意识","type":"procedure","importance":"must","deps":["kc3.1","kc3.4"],"is_hub":false,"source_refs":["第3章.pdf/36-40"]},
+        {"id":"kc3.8","label":"SELECT基础、条件与统计查询","type":"procedure","importance":"must","deps":["kc3.3"],"is_hub":true,"source_refs":["第3章.pdf/41-46"]},
+        {"id":"kc3.9","label":"排序、分组、多表、联合与传递查询","type":"procedure","importance":"must","deps":["kc3.5","kc3.8"],"is_hub":false,"source_refs":["第3章.pdf/47-51"]},
+        {"id":"kc3.10","label":"SQL数据定义与数据操纵","type":"procedure","importance":"key","deps":["kc3.8","kc3.7"],"is_hub":false,"source_refs":["第3章.pdf/52-57"]},
+        {"id":"kc3.11","label":"编辑与使用查询","type":"fact","importance":"info","deps":["kc3.4"],"is_hub":false,"source_refs":["第3章.pdf/58-59"]}
+      ]
+    },
+    {
+      "id": "ch4",
+      "label": "4 窗体",
+      "kcs": [
+        {"id":"kc4.1","label":"窗体的功能与类型","type":"concept","importance":"key","deps":["kc1.7"],"is_hub":false,"source_refs":["第4章.pdf/1-4"]},
+        {"id":"kc4.2","label":"窗体的四种视图","type":"concept","importance":"freq","deps":["kc4.1"],"is_hub":false,"source_refs":["第4章.pdf/5-6"]},
+        {"id":"kc4.3","label":"快速创建窗体","type":"procedure","importance":"key","deps":["kc4.1","kc4.2","kc2.6"],"is_hub":false,"source_refs":["第4章.pdf/7-13"]},
+        {"id":"kc4.4","label":"多数据源窗体与子窗体","type":"procedure","importance":"must","deps":["kc4.3","kc2.5"],"is_hub":true,"source_refs":["第4章.pdf/14-17"]},
+        {"id":"kc4.5","label":"窗体设计视图与控件类型","type":"concept","importance":"must","deps":["kc4.2","kc4.4"],"is_hub":true,"source_refs":["第4章.pdf/18-22"]},
+        {"id":"kc4.6","label":"窗体与控件的属性设置","type":"procedure","importance":"must","deps":["kc4.5"],"is_hub":true,"source_refs":["第4章.pdf/23-26"]},
+        {"id":"kc4.7","label":"综合窗体、条件格式与导航窗体","type":"procedure","importance":"info","deps":["kc4.5","kc4.6"],"is_hub":false,"source_refs":["第4章.pdf/27-31"]}
+      ]
+    },
+    {
+      "id": "ch5",
+      "label": "5 报表",
+      "kcs": [
+        {"id":"kc5.1","label":"报表的功能、类型与组成","type":"concept","importance":"must","deps":["kc1.7"],"is_hub":true,"source_refs":["第5章.pdf/1-4"]},
+        {"id":"kc5.2","label":"报表的四种视图","type":"concept","importance":"freq","deps":["kc5.1"],"is_hub":false,"source_refs":["第5章.pdf/5-6"]},
+        {"id":"kc5.3","label":"用报表、报表设计、空报表快速创建","type":"procedure","importance":"must","deps":["kc5.1","kc5.2"],"is_hub":true,"source_refs":["第5章.pdf/7-29"]},
+        {"id":"kc5.4","label":"报表向导与标签报表","type":"procedure","importance":"key","deps":["kc5.3"],"is_hub":false,"source_refs":["第5章.pdf/29-39"]},
+        {"id":"kc5.5","label":"添加分页符、页码与日期时间","type":"procedure","importance":"freq","deps":["kc5.3"],"is_hub":false,"source_refs":["第5章.pdf/40-42"]},
+        {"id":"kc5.6","label":"报表排序与分组","type":"procedure","importance":"must","deps":["kc5.3","kc5.4"],"is_hub":true,"source_refs":["第5章.pdf/43-50"]},
+        {"id":"kc5.7","label":"报表统计与计算控件","type":"procedure","importance":"must","deps":["kc5.4","kc5.6"],"is_hub":false,"source_refs":["第5章.pdf/51-54"]}
+      ]
+    },
+    {
+      "id": "ch6",
+      "label": "6 宏",
+      "kcs": [
+        {"id":"kc6.1","label":"宏的概念、分类与宏设计器","type":"concept","importance":"must","deps":["kc1.7"],"is_hub":true,"source_refs":["第6章.pdf/1-7"]},
+        {"id":"kc6.2","label":"宏的执行、事件、安全与调试","type":"concept","importance":"key","deps":["kc6.1"],"is_hub":false,"source_refs":["第6章.pdf/8-13"]},
+        {"id":"kc6.3","label":"宏操作的添加、修改与参数","type":"procedure","importance":"key","deps":["kc6.1"],"is_hub":false,"source_refs":["第6章.pdf/14-21"]},
+        {"id":"kc6.4","label":"临时变量及其操作","type":"procedure","importance":"must","deps":["kc6.3"],"is_hub":false,"source_refs":["第6章.pdf/22-23"]},
+        {"id":"kc6.5","label":"独立宏、宏组与AutoExec","type":"procedure","importance":"must","deps":["kc6.1","kc6.3"],"is_hub":true,"source_refs":["第6章.pdf/24-30"]},
+        {"id":"kc6.6","label":"条件宏与窗体报表引用","type":"procedure","importance":"must","deps":["kc6.2","kc6.3","kc6.4"],"is_hub":true,"source_refs":["第6章.pdf/31-34"]},
+        {"id":"kc6.7","label":"嵌入宏与子宏","type":"procedure","importance":"key","deps":["kc6.2","kc6.5"],"is_hub":false,"source_refs":["第6章.pdf/35-37"]},
+        {"id":"kc6.8","label":"数据宏的类型与管理","type":"concept","importance":"freq","deps":["kc6.1","kc2.6"],"is_hub":false,"source_refs":["第6章.pdf/38-41"]}
+      ]
+    },
+    {
+      "id": "ch7",
+      "label": "7 VBA程序设计基础",
+      "kcs": [
+        {"id":"kc7.1","label":"算法特征与三种基本结构","type":"concept","importance":"must","deps":[],"is_hub":false,"source_refs":["第7章.pdf/1-13"]},
+        {"id":"kc7.2","label":"进入VBA环境与创建简单过程","type":"procedure","importance":"key","deps":["kc7.1"],"is_hub":false,"source_refs":["第7章.pdf/14-28"]},
+        {"id":"kc7.3","label":"VBA数据类型","type":"fact","importance":"must","deps":[],"is_hub":false,"source_refs":["第7章.pdf/29-43"]},
+        {"id":"kc7.4","label":"常量、变量、作用域与生存周期","type":"concept","importance":"must","deps":["kc7.3"],"is_hub":true,"source_refs":["第7章.pdf/44-60"]},
+        {"id":"kc7.5","label":"运算符、优先级与表达式","type":"procedure","importance":"must","deps":["kc7.3","kc7.4"],"is_hub":true,"source_refs":["第7章.pdf/61-69"]},
+        {"id":"kc7.6","label":"VBA标准内部函数","type":"procedure","importance":"key","deps":["kc7.5"],"is_hub":false,"source_refs":["第7章.pdf/70-79"]},
+        {"id":"kc7.7","label":"书写规则、注释与输入输出","type":"procedure","importance":"key","deps":["kc7.3","kc7.4","kc7.5"],"is_hub":false,"source_refs":["第7章.pdf/80-88"]},
+        {"id":"kc7.8","label":"If与Select Case选择结构","type":"procedure","importance":"must","deps":["kc7.5","kc7.7"],"is_hub":true,"source_refs":["第7章.pdf/89-96"]},
+        {"id":"kc7.9","label":"For与Do循环结构","type":"procedure","importance":"must","deps":["kc7.5","kc7.8"],"is_hub":true,"source_refs":["第7章.pdf/97-102"]},
+        {"id":"kc7.10","label":"宏与VBA互操作","type":"procedure","importance":"freq","deps":["kc6.5","kc6.6","kc7.2"],"is_hub":false,"source_refs":["第7章.pdf/103-116"]},
+        {"id":"kc7.11","label":"VBA窗体事件与加法自测程序","type":"procedure","importance":"must","deps":["kc4.6","kc7.6","kc7.8","kc7.9"],"is_hub":false,"source_refs":["第7章.pdf/117-125"]}
+      ]
+    },
+    {
+      "id": "ch8",
+      "label": "8 VBA数据库编程",
+      "kcs": [
+        {"id":"kc8.1","label":"数据库引擎与Access应用体系","type":"concept","importance":"key","deps":["kc7.2"],"is_hub":false,"source_refs":["第8章.pdf/1-9"]},
+        {"id":"kc8.2","label":"UDA与数据库访问接口","type":"concept","importance":"must","deps":["kc8.1"],"is_hub":false,"source_refs":["第8章.pdf/10-13"]},
+        {"id":"kc8.3","label":"DAO引用、对象模型与访问步骤","type":"procedure","importance":"must","deps":["kc8.1","kc8.2","kc7.3","kc7.4"],"is_hub":true,"source_refs":["第8章.pdf/14-18"]},
+        {"id":"kc8.4","label":"ADO引用、对象模型与访问步骤","type":"procedure","importance":"must","deps":["kc8.1","kc8.2","kc7.3","kc7.4"],"is_hub":true,"source_refs":["第8章.pdf/19-25"]},
+        {"id":"kc8.5","label":"通用数据库访问实例与练习","type":"procedure","importance":"key","deps":["kc8.3","kc8.4","kc7.11"],"is_hub":false,"source_refs":["第8章.pdf/26-38"]},
+        {"id":"kc8.6","label":"记录集遍历、移动与资源释放","type":"procedure","importance":"must","deps":["kc8.3","kc8.4","kc7.9"],"is_hub":false,"source_refs":["第8章.pdf/39-46"]},
+        {"id":"kc8.7","label":"用SQL与ADO完善数据库和窗体","type":"procedure","importance":"must","deps":["kc8.5","kc8.6","kc3.10","kc7.11"],"is_hub":false,"source_refs":["第8章.pdf/47-52"]}
+      ]
+    }
+  ]
+}

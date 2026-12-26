@@ -1,0 +1,86 @@
+{
+  "target_dir": ".",
+  "epa_dir": "EPA",
+  "chapters": {
+    "1 数据库概述": {
+      "bundle_path": ".epa_work/chapters/第1章/_extraction_bundle.json",
+      "work_dir": ".epa_work/chapters/第1章",
+      "file_count": 1,
+      "image_count": 516,
+      "text_length": 7799,
+      "source_files": [
+        "sources/第1章/第1章.pdf"
+      ]
+    },
+    "2 数据库和表": {
+      "bundle_path": ".epa_work/chapters/第2章/_extraction_bundle.json",
+      "work_dir": ".epa_work/chapters/第2章",
+      "file_count": 1,
+      "image_count": 4080,
+      "text_length": 11825,
+      "source_files": [
+        "sources/第2章/第2章.pdf"
+      ]
+    },
+    "3 查询": {
+      "bundle_path": ".epa_work/chapters/第3章/_extraction_bundle.json",
+      "work_dir": ".epa_work/chapters/第3章",
+      "file_count": 1,
+      "image_count": 531,
+      "text_length": 13451,
+      "source_files": [
+        "sources/第3章/第3章.pdf"
+      ]
+    },
+    "4 窗体": {
+      "bundle_path": ".epa_work/chapters/第4章/_extraction_bundle.json",
+      "work_dir": ".epa_work/chapters/第4章",
+      "file_count": 1,
+      "image_count": 1271,
+      "text_length": 6550,
+      "source_files": [
+        "sources/第4章/第4章.pdf"
+      ]
+    },
+    "5 报表": {
+      "bundle_path": ".epa_work/chapters/第5章/_extraction_bundle.json",
+      "work_dir": ".epa_work/chapters/第5章",
+      "file_count": 1,
+      "image_count": 2106,
+      "text_length": 17986,
+      "source_files": [
+        "sources/第5章/第5章.pdf"
+      ]
+    },
+    "6 宏": {
+      "bundle_path": ".epa_work/chapters/第6章/_extraction_bundle.json",
+      "work_dir": ".epa_work/chapters/第6章",
+      "file_count": 1,
+      "image_count": 1271,
+      "text_length": 15186,
+      "source_files": [
+        "sources/第6章/第6章.pdf"
+      ]
+    },
+    "7 VBA程序设计基础": {
+      "bundle_path": ".epa_work/chapters/第7章/_extraction_bundle.json",
+      "work_dir": ".epa_work/chapters/第7章",
+      "file_count": 1,
+      "image_count": 4250,
+      "text_length": 18747,
+      "source_files": [
+        "sources/第7章/第7章.pdf"
+      ]
+    },
+    "8 VBA数据库编程": {
+      "bundle_path": ".epa_work/chapters/第8章/_extraction_bundle.json",
+      "work_dir": ".epa_work/chapters/第8章",
+      "file_count": 1,
+      "image_count": 312,
+      "text_length": 11833,
+      "source_files": [
+        "sources/第8章/第8章.pdf"
+      ]
+    }
+  }
+}

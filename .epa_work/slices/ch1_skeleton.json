@@ -1,0 +1,111 @@
+{
+  "chapter_id": "ch1",
+  "label": "1 数据库概述",
+  "kcs": [
+    {
+      "id": "kc1.1",
+      "label": "数据、数据库与DBMS",
+      "type": "concept",
+      "importance": "must",
+      "deps": [],
+      "is_hub": true,
+      "source_refs": [
+        "第1章.pdf/1-9"
+      ]
+    },
+    {
+      "id": "kc1.2",
+      "label": "数据库系统组成与数据管理三阶段",
+      "type": "concept",
+      "importance": "key",
+      "deps": [
+        "kc1.1"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第1章.pdf/10-13"
+      ]
+    },
+    {
+      "id": "kc1.3",
+      "label": "数据模型与三要素",
+      "type": "principle",
+      "importance": "must",
+      "deps": [
+        "kc1.1"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第1章.pdf/14-16"
+      ]
+    },
+    {
+      "id": "kc1.4",
+      "label": "E-R模型与三类联系",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc1.3"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第1章.pdf/17-21"
+      ]
+    },
+    {
+      "id": "kc1.5",
+      "label": "关系模型术语与二维表",
+      "type": "concept",
+      "importance": "must",
+      "deps": [
+        "kc1.3",
+        "kc1.4"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第1章.pdf/22-25"
+      ]
+    },
+    {
+      "id": "kc1.6",
+      "label": "数据库设计原则与逻辑表设计",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc1.3",
+        "kc1.4",
+        "kc1.5"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第1章.pdf/26-33"
+      ]
+    },
+    {
+      "id": "kc1.7",
+      "label": "Access六类数据库对象",
+      "type": "concept",
+      "importance": "key",
+      "deps": [
+        "kc1.1"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第1章.pdf/34-39"
+      ]
+    },
+    {
+      "id": "kc1.8",
+      "label": "Access主界面与快速访问工具栏",
+      "type": "fact",
+      "importance": "info",
+      "deps": [
+        "kc1.7"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第1章.pdf/40-43"
+      ]
+    }
+  ]
+}

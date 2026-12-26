@@ -1,0 +1,102 @@
+{
+  "chapter_id": "ch4",
+  "label": "4 窗体",
+  "kcs": [
+    {
+      "id": "kc4.1",
+      "label": "窗体的功能与类型",
+      "type": "concept",
+      "importance": "key",
+      "deps": [
+        "kc1.7"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第4章.pdf/1-4"
+      ]
+    },
+    {
+      "id": "kc4.2",
+      "label": "窗体的四种视图",
+      "type": "concept",
+      "importance": "freq",
+      "deps": [
+        "kc4.1"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第4章.pdf/5-6"
+      ]
+    },
+    {
+      "id": "kc4.3",
+      "label": "快速创建窗体",
+      "type": "procedure",
+      "importance": "key",
+      "deps": [
+        "kc4.1",
+        "kc4.2",
+        "kc2.6"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第4章.pdf/7-13"
+      ]
+    },
+    {
+      "id": "kc4.4",
+      "label": "多数据源窗体与子窗体",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc4.3",
+        "kc2.5"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第4章.pdf/14-17"
+      ]
+    },
+    {
+      "id": "kc4.5",
+      "label": "窗体设计视图与控件类型",
+      "type": "concept",
+      "importance": "must",
+      "deps": [
+        "kc4.2",
+        "kc4.4"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第4章.pdf/18-22"
+      ]
+    },
+    {
+      "id": "kc4.6",
+      "label": "窗体与控件的属性设置",
+      "type": "procedure",
+      "importance": "must",
+      "deps": [
+        "kc4.5"
+      ],
+      "is_hub": true,
+      "source_refs": [
+        "第4章.pdf/23-26"
+      ]
+    },
+    {
+      "id": "kc4.7",
+      "label": "综合窗体、条件格式与导航窗体",
+      "type": "procedure",
+      "importance": "info",
+      "deps": [
+        "kc4.5",
+        "kc4.6"
+      ],
+      "is_hub": false,
+      "source_refs": [
+        "第4章.pdf/27-31"
+      ]
+    }
+  ]
+}
